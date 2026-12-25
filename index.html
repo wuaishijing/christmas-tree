@@ -190,9 +190,8 @@ body:has(#letter[open]) :is(#sound-toggle,#noel-hand) {visibility:hidden}
     cursor: default;
   }
   html[data-stage="gift"] #scene,
-  html[data-stage="tree"] #scene,
-  html[data-stage="galaxy"] #scene { cursor: pointer; }
-  #scene:focus-visible { outline: 2px solid rgba(255, 223, 170, .55); outline-offset: -5px; }
+  html[data-stage="tree"] #scene { cursor: pointer; }
+  #scene:focus-visible { outline: 2px solid rgba(255, 223, 170, .50); outline-offset: -5px; }
 
   .sound-toggle {
     position: fixed; z-index: 30;
@@ -231,77 +230,82 @@ body:has(#letter[open]) :is(#sound-toggle,#noel-hand) {visibility:hidden}
     z-index: 2; pointer-events: none; opacity: 0;
     transition: opacity 1.7s ease;
     background:
-      linear-gradient(to bottom, rgba(5, 4, 10, .73) 0%, rgba(5, 4, 10, .32) 11%, rgba(5, 4, 10, 0) 22%, rgba(5, 4, 10, 0) 73%, rgba(5, 4, 10, .44) 88%, rgba(5, 4, 10, .86) 100%);
+      linear-gradient(to bottom, rgba(5, 4, 10, .72) 0%, rgba(5, 4, 10, .34) 15%, rgba(5, 4, 10, 0) 31%, rgba(5, 4, 10, 0) 56%, rgba(5, 4, 10, .48) 69%, rgba(5, 4, 10, .90) 100%);
   }
   html[data-stage="tree"] .final-wall,
-  html[data-stage="galaxy"] .final-wall { opacity: 1; }
+  html[data-stage="bloom"] .final-wall { opacity: 1; }
 
-  .final-ui {
+  /* The editorial copy sits on the right like a letter's closing page. */
+  .wish-panel {
     position: fixed; top: 0; right: 0; bottom: 0; left: 0; inset: 0;
-    z-index: 3; display: flex; flex-direction: column;
-    align-items: center; justify-content: space-between;
-    padding:
-      calc(env(safe-area-inset-top, 0px) + clamp(36px, 6.2vh, 64px))
-      16px
-      calc(env(safe-area-inset-bottom, 0px) + clamp(20px, 3.8vh, 38px));
-    text-align: center; pointer-events: none;
+    z-index: 4; pointer-events: none;
+    visibility: hidden; opacity: 0;
+    transition: opacity 1.15s ease, visibility 0s linear 1.15s;
   }
-  .final-name {
-    margin: 0; padding: 0 4px;
-    font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", "Microsoft YaHei", serif;
-    font-size: clamp(34px, 9.4vw, 58px);
-    line-height: 1.2; font-weight: 500;
-    letter-spacing: .22em; text-indent: .22em;
-    color: #fff0f7;
-    opacity: 0; transform: translate3d(0, 14px, 0);
-    text-shadow:
-      0 0 10px rgba(255, 214, 233, .78),
-      0 0 26px rgba(255, 138, 194, .62),
-      0 0 58px rgba(239, 107, 171, .34),
-      0 0 100px rgba(187, 131, 255, .17);
-    transition: opacity 1.6s ease, transform 1.8s cubic-bezier(.22, .8, .2, 1);
+  .wish-panel.tree-ready {
+    visibility: visible; opacity: 1;
+    transition: opacity 1.15s ease, visibility 0s linear 0s;
   }
-  .final-wish {
-    margin: 0; padding: 0 4px;
-    font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", "Microsoft YaHei", serif;
-    font-size: clamp(14px, 3.8vw, 20px);
-    line-height: 1.7; font-weight: 400;
-    letter-spacing: .055em; text-indent: .055em;
-    color: #fff0f6; white-space: nowrap;
-    opacity: 0; transform: translate3d(0, 12px, 0);
-    text-shadow:
-      0 1px 2px rgba(0, 0, 0, .86),
-      0 0 15px rgba(255, 160, 204, .52),
-      0 0 38px rgba(255, 113, 171, .24);
-    transition: opacity 1.8s ease .28s, transform 1.9s cubic-bezier(.22, .8, .2, 1) .28s;
+  #handwritten-greeting {
+    position: absolute; display: block;
+    top: calc(env(safe-area-inset-top, 0px) + clamp(14px, 2.7vh, 34px));
+    left: 50%; transform: translateX(-50%);
+    width: min(76vw, 348px); aspect-ratio: 438 / 239;
+    filter: drop-shadow(0 0 5px rgba(248, 164, 201, .38)) drop-shadow(0 0 20px rgba(223, 126, 178, .22));
+    opacity: 0; transition: opacity .7s ease;
   }
-  .final-hint {
-    margin: 9px 0 0; padding: 0 4px;
+  .wish-panel.tree-ready #handwritten-greeting { opacity: 1; }
+  .poem-window {
+    position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(42px, 6.4vh, 62px));
+    width: min(86vw, 366px); transform: translateX(-50%);
+    text-align: left; overflow: visible; outline: none;
+  }
+  .poem-track { animation: none !important; }
+  .poem-track > [aria-hidden="true"] { display: none !important; }
+  .poem-copy {
+    padding: 0; margin: 0; color: #f4e5ef;
+    font-size: clamp(13px, 3.55vw, 17px);
+    font-weight: 300; line-height: 1.74;
+    letter-spacing: .025em;
+    opacity: 0; transform: translate3d(0, 10px, 0);
+    transition: opacity 1.6s ease .55s, transform 1.6s cubic-bezier(.22, .8, .2, 1) .55s;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .8), 0 0 22px rgba(4, 3, 10, .62);
+  }
+  .wish-panel.tree-ready .poem-copy { opacity: 1; transform: translate3d(0, 0, 0); }
+  .poem-copy p { margin: 0; padding: 0; }
+  .wish-to {
+    color: var(--pink-soft); font-size: .93em; font-weight: 500;
+    letter-spacing: .09em; line-height: 1.65; margin-bottom: .28em !important;
+  }
+  .wish-salute {
+    color: #fff5fb; font-size: 1.13em; font-weight: 500;
+    letter-spacing: .055em; line-height: 1.72; margin-bottom: .62em !important;
+    text-shadow: 0 0 14px rgba(255, 164, 206, .42), 0 1px 3px rgba(0, 0, 0, .78);
+  }
+  .poem-extra { color: rgba(255, 240, 248, .86); margin-bottom: .42em !important; }
+  .wish-signoff { color: #ffd4e3; font-size: .95em; letter-spacing: .06em; margin-top: .32em; }
+  .tree-hint {
+    position: fixed; z-index: 5; left: 0; right: 0;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(11px, 2.6vh, 22px));
+    margin: 0; padding: 0 10px; text-align: center;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-size: 11px; line-height: 1.6; font-weight: 400;
-    letter-spacing: .12em; text-indent: .12em;
-    color: rgba(255, 221, 238, .72);
-    text-shadow: 0 1px 5px rgba(0, 0, 0, .9);
-    opacity: 0; transform: translate3d(0, 4px, 0);
-    transition: opacity 1.2s ease .9s, transform 1.2s ease .9s;
-    white-space: nowrap;
+    font-size: 10.5px; line-height: 1.65; font-weight: 400;
+    letter-spacing: .11em; text-indent: .11em;
+    color: rgba(255, 227, 241, .65);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .95);
+    opacity: 0; transition: opacity .9s ease;
+    white-space: nowrap; pointer-events: none;
   }
-  html[data-stage="tree"] .final-name,
-  html[data-stage="galaxy"] .final-name,
-  html[data-stage="tree"] .final-wish,
-  html[data-stage="galaxy"] .final-wish {
-    opacity: 1; transform: translate3d(0, 0, 0);
-  }
-  html[data-stage="tree"] .final-hint,
-  html[data-stage="galaxy"] .final-hint { opacity: 1; transform: translate3d(0, 0, 0); }
+  html[data-stage="tree"] .tree-hint,
+  html[data-stage="bloom"] .tree-hint { opacity: .82; }
 
   .gift-hint {
-    position: fixed; left: 50%; top: 67%; z-index: 4;
+    position: fixed; left: 50%; top: 67%; z-index: 5;
     transform: translateX(-50%);
     margin: 0; padding: 0 12px;
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-size: 13px; line-height: 1.7; font-weight: 400;
-    letter-spacing: .16em; text-indent: .16em; white-space: nowrap;
+    font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+    font-size: 14px; line-height: 1.7; font-weight: 400;
+    letter-spacing: .15em; text-indent: .15em; white-space: nowrap;
     color: #ffe7f1;
     text-shadow: 0 0 12px rgba(255, 122, 182, .78), 0 0 30px rgba(255, 102, 166, .34), 0 1px 5px rgba(0, 0, 0, .82);
     opacity: 0; pointer-events: none;
@@ -315,27 +319,62 @@ body:has(#letter[open]) :is(#sound-toggle,#noel-hand) {visibility:hidden}
     to { opacity: 1; transform: translate(-50%, -3px); }
   }
 
-  #letter .wish-line { color: #842132; font-weight: 600; }
+  #letter .wish-line { color: #842132; font-weight: 500; }
   #letter .note .dear { margin-bottom: .32em; }
   #letter .note .sign { margin-top: .25em; }
 
   @media (max-width: 340px) {
-    .final-name { letter-spacing: .16em; text-indent: .16em; }
-    .final-wish { letter-spacing: .02em; text-indent: .02em; }
-    .final-hint { letter-spacing: .06em; text-indent: .06em; font-size: 10px; }
+    #handwritten-greeting { width: 72vw; }
+    .poem-window { width: 89vw; bottom: calc(env(safe-area-inset-bottom, 0px) + 42px); }
+    .poem-copy { font-size: 12.5px; line-height: 1.68; }
+    .tree-hint { font-size: 9.5px; letter-spacing: .04em; text-indent: .04em; }
   }
-  @media (orientation: landscape) and (max-height: 560px) {
-    .final-ui {
-      padding-top: calc(env(safe-area-inset-top, 0px) + 18px);
-      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  @media (max-height: 640px) and (orientation: portrait) {
+    #handwritten-greeting { width: min(68vw, 300px); top: calc(env(safe-area-inset-top, 0px) + 10px); }
+    .poem-window { bottom: calc(env(safe-area-inset-bottom, 0px) + 36px); width: 89vw; }
+    .poem-copy { font-size: 12px; line-height: 1.62; }
+    .wish-salute { margin-bottom: .45em !important; }
+    .poem-extra { margin-bottom: .25em !important; }
+    .tree-hint { font-size: 9.5px; bottom: calc(env(safe-area-inset-bottom, 0px) + 9px); }
+  }
+
+  /* Landscape / desktop: a right-hand letter column, like the supplied reference. */
+  @media (orientation: landscape) {
+    .wish-panel {
+      top: 50%; right: clamp(18px, 4.2vw, 74px); bottom: auto; left: auto;
+      width: min(27vw, 350px); transform: translateY(-50%);
     }
-    .final-name { font-size: clamp(26px, 6vh, 42px); letter-spacing: .18em; text-indent: .18em; }
-    .final-wish { font-size: clamp(12px, 3.1vh, 17px); }
-    .final-hint { margin-top: 5px; font-size: 10px; }
-    .sound-toggle { width: 42px; height: 42px; top: calc(env(safe-area-inset-top, 0px) + 8px); right: calc(env(safe-area-inset-right, 0px) + 8px); }
+    #handwritten-greeting {
+      position: static; transform: none; width: 100%;
+      margin: 0 0 clamp(8px, 1.8vh, 20px); aspect-ratio: 438 / 239;
+    }
+    .poem-window {
+      position: static; transform: none; width: 100%; bottom: auto; text-align: left;
+    }
+    .poem-copy { font-size: clamp(12px, 1.22vw, 17px); line-height: 1.9; }
+    .wish-to { font-size: .90em; letter-spacing: .1em; }
+    .wish-salute { font-size: 1.08em; margin-bottom: .5em !important; }
+    .poem-extra { margin-bottom: .32em !important; }
+    .tree-hint {
+      left: auto; right: clamp(18px, 4.2vw, 74px); width: min(27vw, 350px);
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      text-align: left; padding: 0; letter-spacing: .08em; text-indent: .08em;
+    }
+    .final-wall {
+      background:
+        linear-gradient(to right, transparent 52%, rgba(5, 4, 10, .58) 100%),
+        linear-gradient(to bottom, rgba(5, 4, 10, .46) 0%, rgba(5, 4, 10, 0) 22%, rgba(5, 4, 10, 0) 78%, rgba(5, 4, 10, .58) 100%);
+    }
+    .sound-toggle { width: 42px; height: 42px; top: calc(env(safe-area-inset-top, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px); }
+  }
+  @media (orientation: landscape) and (max-width: 1100px) {
+    .wish-panel { top: 50%; right: 3vw; bottom: auto; left: auto; width: min(25vw, 240px); }
+    #handwritten-greeting { margin-bottom: 7px; }
+    .poem-copy { font-size: 12px; line-height: 1.78; }
+    .tree-hint { right: 3vw; width: min(25vw, 240px); font-size: 9.5px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .final-name, .final-wish, .final-hint, .final-wall, .gift-hint { transition: none; }
+    .wish-panel, #handwritten-greeting, .poem-copy, .final-wall, .gift-hint, .tree-hint { transition: none; }
     html[data-stage="gift"] .gift-hint { animation: none; opacity: .9; }
   }
   noscript {
@@ -350,18 +389,26 @@ body:has(#letter[open]) :is(#sound-toggle,#noel-hand) {visibility:hidden}
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="scene" role="img" tabindex="0" aria-label="圣诞星愿：从一封信开始"></canvas>
 <div class="final-wall" aria-hidden="true"></div>
-<div class="final-ui">
-  <h1 id="final-name" class="final-name" aria-hidden="true">梁艳熙</h1>
-  <div class="final-bottom">
-    <p id="final-wish" class="final-wish" aria-hidden="true"><span>圣诞快乐，祝梁大美女天天开心呀</span></p>
-    <p id="tree-hint" class="final-hint" aria-live="polite"></p>
+<section class="wish-panel" aria-label="圣诞祝福">
+  <canvas id="handwritten-greeting" role="img">Merry Christmas</canvas>
+  <div class="poem-window" tabindex="0">
+    <div class="poem-track" id="poem-track">
+      <div class="poem-copy">
+        <p class="wish-to">TO：<span id="final-name">梁艳熙</span></p>
+        <p class="wish-salute" id="final-wish">圣诞快乐，祝梁大美女天天开心呀</p>
+        <p class="poem-extra">愿这个冬天，爱与好运都在你身旁。</p>
+        <p class="poem-extra">愿你眼里常有星光，心里总有暖阳，<br>往后的日子，平安喜乐，得偿所愿。</p>
+        <p class="wish-signoff">祝眉目舒展，顺问冬安。</p>
+      </div>
+    </div>
   </div>
-</div>
-<p id="gift-hint" class="gift-hint" aria-live="polite">轻触礼物盒</p>
+</section>
+<p id="tree-hint" class="tree-hint" aria-live="polite"></p>
+<p id="gift-hint" class="gift-hint" aria-live="polite">轻轻拆开这份礼物</p>
 <button id="sound-toggle" class="sound-toggle" type="button" data-sound-btn disabled aria-label="静音" title="静音">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <path class="spk" d="M4 9.6h3.2L11.6 6v12l-4.4-3.6H4z"/>
-    <path class="wave w1" d="M14.4 9.2c1 .9 1.5 1.8 1.5 2.8s-.5 1.9-1.5 2.8"/>
+    <path class="wave w1" d="M14.4 9.2c1 .9 1.8 1.5 1.5 2.8s-.5 1.9-1.5 2.8"/>
     <path class="wave w2" d="M17.1 6.8c1.6 1.4 2.4 3.1 2.4 5.2s-.8 3.8-2.4 5.2"/>
     <path class="slash" d="M5.2 5.2l13.6 13.6"/>
   </svg>
@@ -394,8 +441,9 @@ body:has(#letter[open]) :is(#sound-toggle,#noel-hand) {visibility:hidden}
             <div class="dear">梁艳熙，</div>
             <div class="message"><span class="wish-line">圣诞快乐，祝梁大美女天天开心呀</span>
 
-拆开这份小小的礼物，
-收下这一夜为你亮起的星光。</div>
+见字如面。
+把想说的话折进信里，
+连同今夜的星光，一起交给你。</div>
             <div class="sign">圣诞夜</div>
           </div>
         </div>
@@ -448,6 +496,7 @@ body:has(#letter[open]) :is(#sound-toggle,#noel-hand) {visibility:hidden}
     <button type="button" class="continue" hidden><span aria-hidden="true">✦</span> 拆开礼物</button>
   </dialog>
 </template>
+
 <noscript>请启用 JavaScript 来拆开这封信。整份礼物不联网也能打开。</noscript>
 <script>
 
@@ -706,16 +755,21 @@ const noelInput = (() => {
     uniform float memoryYaw;
     vec3 handScatter(vec3 p, float seed, float t) {
       if (handSpread <= 0.0) return p;
-      // Advance the particles around the same fixed orbit as the photo cards.
-      // The viewing angle, scale and the gathered tree stay independent of it.
-      float u = fract(seed * 43.23 + 0.17);
-      float r = 0.25 + 3.24 * pow(fract(seed * 197.43), 0.67) + 0.97 * u;
-      float arm = floor(fract(seed * 81.07) * 3.0);
-      float a = r * 1.62 + arm * 2.0944 + memoryYaw + t * 0.17 + (u - 0.5) * 1.68;
-      float lift = (fract(seed * 87.2) - 0.5) * (0.34 + 1.24 * u) + 0.1 * sin(t + seed);
-      vec3 cloud = vec3(r * cos(a), lift + 0.54 * r * sin(a), 0.73 * r * sin(a));
-      cloud.xy = mat2(0.91, 0.415, -0.415, 0.91) * cloud.xy;
-      cloud.y += 2.93;
+      // A five-rayed star-bloom centred behind the tree instead of the original
+      // flat galaxy cloud. The rays point up toward the topper; the outer tips
+      // just reach the screen edges on a portrait phone.
+      float a = fract(seed * 31.719) * 6.28318530718 + 0.16 * sin(seed * 37.0 + t * 0.45);
+      float petal = abs(cos(a * 2.5 - 0.78539816339));
+      petal = pow(petal, 4.6);
+      float reach = mix(0.34, 3.12, petal);
+      float radius = reach * (0.05 + 0.95 * pow(fract(seed * 197.43), 0.61));
+      float depth = (fract(seed * 57.11) - 0.5) * (0.43 + 1.16 * petal);
+      vec3 cloud = vec3(
+        cos(a) * radius,
+        3.12 + sin(a) * radius * 0.80 + 0.10 * sin(seed * 19.0 + t * 0.31),
+        depth + 0.13 * sin(a * 3.0 + t * 0.41)
+      );
+      cloud += vec3(sin(t * .21 + seed * 90.0), cos(t * .18 + seed * 55.0), 0.0) * 0.045;
       float amount = smoothstep(0.0, 1.0, handSpread);
       return mix(p, cloud, amount);
     }
@@ -1762,12 +1816,12 @@ const noelPhotoFrames = (() => {
         size *= 1.0 + 0.15 * spark + 0.025 * sin(time * 2.4) * motion;
       }
 
-      if ((layer >= 2.0 && layer <= 4.0) || layer >= 9.0) {
+      if (layer >= 2.0 && layer <= 4.0) {
         point = handScatter(point, phase, time);
-        // Keep the tree luminous as it becomes the galaxy. The upstream hand-spread
-        // faded most of these layers out; a tap on the finished tree should feel
-        // like a dense star cloud, not a handful of remaining embers.
-        opacity *= 1.0 - handSpread * (layer == 2.0 ? 0.20 : layer == 3.0 ? 0.36 : layer == 4.0 ? 0.24 : 0.78);
+        // Keep the star-bloom crisp and luminous. Big soft haze grains are
+        // toned down so the five rays read as light, not fog.
+        opacity *= 1.0 - handSpread * (layer == 2.0 ? 0.16 : layer == 3.0 ? 0.30 : 0.18);
+        if (style > 1.5 && style < 2.5) opacity *= mix(1.0, 0.38, handSpread);
       }
       vec4 view = modelViewMatrix * vec4(point, 1.0);
       if (style > 4.5 && style < 5.5) {
@@ -2733,22 +2787,29 @@ const noelPhotoFrames = (() => {
     const artCenter = (top + bottom) * 0.5;
     if (shot) zoom *= THREE.MathUtils.lerp(1, shot.zoom, camera.aspect < 1 ? 0.72 : 1);
 
-    // Our centred name plate sits over the top of the canvas. Keep the star and
-    // the top of the scattered galaxy clear of it on short and wide viewports.
-    // Portrait phones already have enough air and keep the full-scale framing.
+    // Portrait phones stack the handwritten greeting above the tree and the
+    // editorial blessing below it. Fit the tree into the air between those two
+    // blocks. Landscape / desktop place the same text column beside the tree.
     let center = frameCenter;
-    const namePlate = document.getElementById('final-name');
-    if (namePlate) {
+    if (window.innerWidth <= window.innerHeight) {
       const H = Math.max(1, canvas.clientHeight);
-      const titleBottom = namePlate.offsetTop + namePlate.offsetHeight;
-      const gapTop = Math.max(9, Math.min(28, H * .022));
-      const topLimit = 1 - 2 * (titleBottom + gapTop) / H;
-      const span = Math.max(.001, top - bottom);
-      if (center + zoom * span * .5 > topLimit) {
-        const bottomEdge = center - zoom * span * .5;
-        const allowed = Math.max(.24, topLimit - bottomEdge);
-        zoom = Math.min(zoom, allowed / span * .995);
-        center = bottomEdge + zoom * span * .5;
+      const greeting = document.getElementById('handwritten-greeting');
+      const poem = document.querySelector('.poem-window');
+      if (greeting && poem) {
+        const g = greeting.getBoundingClientRect();
+        const p = poem.getBoundingClientRect();
+        if (g.height > 0 && p.height > 0) {
+          const gap = Math.max(9, Math.min(30, H * .021));
+          let topLimit = 1 - 2 * (g.bottom + gap) / H;
+          let bottomLimit = 1 - 2 * (p.top - gap) / H;
+          if (bottomLimit > topLimit - .24) bottomLimit = topLimit - .24;
+          const span = Math.max(.001, top - bottom);
+          if (center + zoom * span * .5 > topLimit || center - zoom * span * .5 < bottomLimit) {
+            const allowed = Math.max(.24, topLimit - bottomLimit);
+            zoom = Math.min(zoom, allowed / span * .995);
+            center = (topLimit + bottomLimit) * .5;
+          }
+        }
       }
     }
 
@@ -2915,50 +2976,499 @@ const noelPhotoFrames = (() => {
 })();
 
 
-/* Web Audio — original synthesized Jingle Bells + burst audio from this gift project. */
+(() => {
+  const canvas = document.getElementById('handwritten-greeting');
+  const ink = canvas.getContext('2d');
+  const panel = document.querySelector('.wish-panel');
+  const poem = document.getElementById('poem-track');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const goldenInk = document.documentElement.dataset.treeTemplate === 'fireworks';
+  const inkTheme = goldenInk ? getComputedStyle(document.documentElement) : null;
+  const width = 438;
+  const height = 239;
+  const greetingText = canvas.textContent.trim() || '圣诞快乐';
+  const characters = Array.from(greetingText).filter(character => !/\s/u.test(character));
+  const isClassicEnglish = /^merry christmas$/iu.test(greetingText);
+  const latinText = greetingText.replace(/[‘’]/g, "'").replace(/[“”]/g, '"')
+    .replace(/[–—]/g, '-').replace(/…/g, '...').replace(/\s+/gu, ' ');
+  const isLatin = typeof latinStrokes !== 'undefined' && /^[\x20-\x7E]+$/u.test(latinText);
+  const isSignature = greetingText === '圣诞快乐';
+  const duration = isClassicEnglish ? 3880
+    : isLatin ? Math.min(11500, Math.max(3250, latinText.length * 250))
+    : Math.max(3880, characters.length * 820);
+  canvas.setAttribute('aria-label', '手写 ' + greetingText);
+
+  // Centerlines are drawn with a flexible nib, in the order they would be written.
+  const letters = {
+    M: [54, [[-9,1],[-2,-1],[6,-14],[15,-37],[24,-48],[27,-45],[25,-29],[22,-14],
+      [21,-2],[24,-3],[34,-25],[46,-45],[51,-47],[51,-41],[46,-23],[43,-8],[45,-1],[52,0],[59,-7]]],
+    e: [25, [[0,0],[8,-5],[17,-13],[21,-20],[20,-24],[16,-25],[11,-21],[7,-14],
+      [6,-7],[9,-1],[15,1],[22,-1],[30,-8]]],
+    r: [27, [[0,0],[7,-7],[13,-19],[16,-24],[19,-23],[16,-18],[23,-19],[25,-16],
+      [23,-12],[20,-5],[22,-1],[28,0],[33,-6]]],
+    y: [44, [[0,0],[7,-9],[11,-21],[14,-24],[12,-15],[9,-5],[11,0],[16,-1],[23,-10],
+      [30,-23],[29,-14],[25,3],[21,17],[14,25],[8,26],[5,22],[8,17],[18,12],[32,4],[44,-3]]],
+    C: [45, [[40,-31],[47,-40],[45,-47],[38,-50],[28,-50],[17,-45],[8,-34],
+      [3,-23],[4,-11],[10,-3],[21,1],[33,-2],[44,-12]]],
+    h: [34, [[0,0],[7,-13],[13,-31],[20,-46],[26,-50],[28,-47],[25,-38],[18,-29],[10,-22],
+      [5,-9],[4,0],[11,-10],[21,-22],[26,-23],[29,-18],[26,-10],[24,-3],[27,0],[33,-1],[40,-7]]],
+    i: [19, [[0,0],[6,-9],[12,-23],[13,-23],[10,-14],[8,-6],[10,-1],[15,0],[24,-5]],
+      [[14,-34],[15,-35],[16,-36]]],
+    s: [26, [[0,0],[8,-10],[15,-23],[18,-26],[20,-24],[18,-18],[20,-12],[22,-6],
+      [20,-1],[15,1],[9,0],[6,-4],[10,-6],[19,-2],[25,-1],[32,-6]]],
+    t: [26, [[0,0],[7,-10],[16,-27],[23,-41],[25,-44],[23,-39],[17,-25],[11,-11],[9,-4],
+      [12,0],[18,0],[25,-3],[33,-10]], [[2,-19],[10,-20],[20,-21],[28,-20],[31,-19]]],
+    m: [49, [[0,0],[7,-10],[12,-22],[15,-23],[14,-14],[11,-4],[12,-2],[17,-14],[23,-22],
+      [28,-23],[31,-20],[27,-10],[24,-1],[26,-2],[31,-13],[38,-22],[43,-22],[46,-19],
+      [45,-13],[42,-6],[43,-1],[49,0],[55,-6]]],
+    a: [29, [[0,0],[7,-9],[16,-21],[23,-24],[28,-23],[29,-19],[25,-15],[25,-9],[20,-2],
+      [14,1],[9,-2],[7,-7],[8,-14],[13,-21],[21,-24],[28,-22],[28,-13],[25,-5],[28,0],[35,-4]]]
+  };
+
+  function addCurves(points, originX, originY, scale, strokes, brush = scale, taper = false) {
+    const coords = points.map(([x, y]) => [originX + x * scale, originY + y * scale]);
+    const sampled = [coords[0]];
+    for (let i = 0; i < coords.length - 1; i++) {
+      const p0 = coords[Math.max(0, i - 1)];
+      const p1 = coords[i];
+      const p2 = coords[i + 1];
+      const p3 = coords[Math.min(coords.length - 1, i + 2)];
+      for (let segment = 1; segment <= 4; segment++) {
+        const t = segment / 4;
+        sampled.push(p1.map((value, axis) => 0.5 * (
+          2 * value + (-p0[axis] + p2[axis]) * t +
+          (2 * p0[axis] - 5 * value + 4 * p2[axis] - p3[axis]) * t * t +
+          (-p0[axis] + 3 * value - 3 * p2[axis] + p3[axis]) * t * t * t
+        )));
+      }
+    }
+    strokes.push({ points: sampled, brush, taper });
+  }
+
+  const strokes = [];
+  function writeWord(word, left, baseline, scale) {
+    const details = [];
+    let x = left;
+    for (const character of word) {
+      const [advance, main, extra] = letters[character];
+      addCurves(main, x, baseline, scale, strokes);
+      if (extra) details.push([extra, x]);
+      x += advance * scale;
+    }
+    for (const [points, start] of details) addCurves(points, start, baseline, scale, strokes);
+  }
+  function writeEnglish() {
+    writeWord('Merry', 66, 83, 1.55);
+    writeWord('Christmas', 23, 177, 1.30);
+    addCurves([[388,177],[405,170],[423,163],[425,171],[416,186],[392,200],[350,207],
+      [297,207],[241,201],[192,200],[159,205],[147,213],[154,219],[178,215]], 0, 0, 1, strokes);
+  }
+
+  function latinLines(text, limit) {
+    const lines = [];
+    let letters = '';
+    let advance = 0;
+    const measure = word => Array.from(word, character => latinStrokes[character][0])
+      .reduce((total, width) => total + width, 0);
+
+    function pushLine() {
+      if (letters) lines.push({ letters, advance });
+      letters = '';
+      advance = 0;
+    }
+
+    for (const word of text.split(' ')) {
+      const wordAdvance = measure(word);
+      const space = letters ? latinStrokes[' '][0] : 0;
+      if (advance + space + wordAdvance > limit) pushLine();
+      if (letters) {
+        letters += ' ';
+        advance += latinStrokes[' '][0];
+      }
+      for (const character of word) {
+        const width = latinStrokes[character][0];
+        if (advance + width > limit) pushLine();
+        letters += character;
+        advance += width;
+      }
+    }
+
+    pushLine();
+    return lines;
+  }
+
+  function writeLatin(text) {
+    const rowHeight = 35;
+    let low = Math.min(0.22, 1 / Math.sqrt(text.length));
+    let high = 6.85;
+    for (let step = 0; step < 13; step++) {
+      const scale = (low + high) / 2;
+      const numberOfLines = latinLines(text, (width - 40) / scale).length;
+      if (scale * numberOfLines * rowHeight <= height - 26) low = scale;
+      else high = scale;
+    }
+    const scale = low;
+    const lines = latinLines(text, (width - 40) / scale);
+    const top = (height - lines.length * rowHeight * scale) / 2;
+
+    for (const [row, { letters: line, advance }] of lines.entries()) {
+      const originX = (width - advance * scale) / 2;
+      const baseline = top + (23 + rowHeight * row) * scale;
+      let x = 0;
+      let run = [];
+      let marks = [];
+      let wasLetter = false;
+      function trace(path) {
+        addCurves(path, originX, baseline, scale, strokes, scale * 0.62, true);
+      }
+      function endRun() {
+        if (run.length) trace(run);
+        run = [];
+      }
+      function endWord() {
+        endRun();
+        marks.forEach(trace);
+        marks = [];
+      }
+
+      for (const character of line) {
+        const [advance, glyph] = latinStrokes[character];
+        if (character === ' ') {
+          endWord();
+          wasLetter = false;
+          x += advance;
+          continue;
+        }
+
+        const letter = /[A-Za-z]/.test(character);
+        if (!letter) endWord();
+        const paths = glyph.map(path => path.map(([px, py]) => [x + px, py]));
+        if (character === 'i' || character === 'j') marks.push(paths.shift());
+        if (character === 't') marks.push(paths.pop());
+
+        for (const [part, path] of paths.entries()) {
+          const tail = run.at(-1);
+          const head = path[0];
+          const dx = tail ? head[0] - tail[0] : 0;
+          const dy = tail ? head[1] - tail[1] : 0;
+          const join = part === 0 && wasLetter && letter && tail
+            && dx >= -1.1 && Math.hypot(dx, dy) < 10.4 && Math.abs(dy) < 7.4;
+
+          if (!join) {
+            endRun();
+          } else if (Math.hypot(dx, dy) > 1) {
+            run.push([tail[0] + dx * 0.33, tail[1] + dy * 0.34 + 0.23],
+              [tail[0] + dx * 0.70, tail[1] + dy * 0.76 + 0.12]);
+          }
+          run.push(...path);
+        }
+        if (!letter) endWord();
+        wasLetter = letter;
+        x += advance;
+      }
+
+      endWord();
+    }
+  }
+
+  function writeChristmasSignature() {
+    // Original centerlines, shaped as one wordmark. Short exits are drawn with
+    // the adjoining stroke so they do not look like separate connecting wires.
+    const signature = [
+      { x: 19, y: 69, scale: 1.01, runs: [
+        [[24,24],[37,21],[57,18],[67,17],[69,21],[64,32],[55,41],[44,49],[30,54],[14,58]],
+        [[32,29],[42,36],[57,48],[70,54],[83,55],[91,52]],
+        [[32,67],[48,65],[65,63],[70,61]],
+        [[53,53],[52,61],[50,72],[49,82],[37,86],[23,88],[18,87],[33,85],[56,83],[76,82],
+          [88,84],[95,86],[105,81],[114,74],[124,73]]
+      ] },
+      { x: 120, y: 68, scale: 0.995, runs: [
+        [[18,17],[25,20],[32,26]],
+        [[8,44],[18,42],[27,40],[28,44],[25,57],[24,74],[27,76],[36,69]],
+        [[88,20],[80,23],[66,30],[55,35]],
+        [[73,32],[71,46],[69,60],[76,62],[87,60]],
+        [[72,48],[84,45],[91,45]],
+        [[57,48],[60,48],[60,54],[58,64],[62,65],[74,63]],
+        [[41,35],[48,31],[52,34],[45,47],[46,51],[54,52],[50,64],[44,75],[36,81]],
+        [[36,62],[45,66],[56,75],[71,82],[86,84],[99,83],[110,77],[118,68],[126,62]]
+      ] },
+      { x: 220, y: 64, scale: 0.98, runs: [
+        [[17,37],[14,48],[10,54]],
+        [[26,14],[29,19],[28,42],[26,67],[25,86]],
+        [[34,37],[39,40],[43,44]],
+        [[45,36],[56,34],[68,31],[76,32],[76,38],[72,48]],
+        [[38,55],[52,53],[70,51],[88,51],[94,53]],
+        [[58,13],[59,23],[58,44],[55,58],[52,69],[45,79],[32,86]],
+        [[60,57],[66,69],[76,78],[90,85],[99,85],[107,82],[115,77],[122,81]]
+      ] },
+      { x: 323, y: 65, scale: 0.985, runs: [
+        [[74,15],[66,17],[51,22],[36,26],[29,25],[29,32],[26,48],[27,53],[39,52],[57,49],
+          [72,47],[84,48],[89,51]],
+        [[52,33],[54,41],[54,58],[53,73],[51,84],[45,85],[36,79]],
+        [[31,64],[26,73],[17,80]],
+        [[70,63],[77,68],[84,75],[90,80],[96,81],[103,78],[108,71]]
+      ] }
+    ];
+    for (const glyph of signature) {
+      for (const run of glyph.runs) {
+        addCurves(run, glyph.x, glyph.y, glyph.scale, strokes, 2.88, true);
+      }
+    }
+  }
+
+  function joinStrokes(from, to, em) {
+    const dx = to[0] - from[0];
+    const dy = to[1] - from[1];
+    if (dx < -em * 0.17 || Math.hypot(dx, dy) > em * 0.80) return false;
+    addCurves([from, [from[0] + em * 0.075, from[1] + em * 0.018],
+      [from[0] + dx * 0.62, from[1] + dy * 0.75 + em * 0.026], to],
+    0, 0, 1, strokes, em * 0.010, true);
+    return true;
+  }
+
+  function writeChinese() {
+    const rows = Math.ceil(characters.length / 5);
+    const columns = Math.ceil(characters.length / rows);
+    const em = Math.min(108, (width - 36) / columns, (height - 48) / rows);
+    const top = (height - em * rows) / 2 - em * 0.075;
+
+    for (let row = 0; row < rows; row++) {
+      const line = characters.slice(row * columns, (row + 1) * columns);
+      const left = (width - line.length * em) / 2;
+      let previous;
+      for (const [column, character] of line.entries()) {
+        const x = left + column * em;
+        const y = top + row * em + Math.sin(column * 1.62 - 0.7) * em * 0.048;
+        const glyph = typeof hanziMedians === 'undefined' ? null : hanziMedians[character];
+        if (!glyph) {
+          strokes.push({ mark: character, x: x + em * 0.5, y: y + em * 0.54, em });
+          previous = undefined;
+          continue;
+        }
+
+        const paths = glyph.map(median => median.map(([horizontal, vertical]) => {
+          const lift = (900 - vertical) / 1024;
+          return [x + (0.060 + 0.91 * horizontal / 1024 + (0.50 - lift) * 0.16) * em,
+            y + (0.062 + 0.87 * lift) * em];
+        }));
+        if (previous && !joinStrokes(previous, paths[0][0], em)) {
+          const endpoints = paths.flatMap(path => [path[0], path.at(-1)]);
+          const closest = endpoints.reduce((best, point) => {
+            const distance = Math.hypot(point[0] - previous[0], point[1] - previous[1]);
+            return distance < best.distance ? { point, distance } : best;
+          }, { point: paths[0][0], distance: Infinity });
+          joinStrokes(previous, closest.point, em);
+        }
+        for (const [number, path] of paths.entries()) {
+          if (number > 0) {
+            const prior = paths[number - 1].at(-1);
+            const next = path[0];
+            const gap = Math.hypot(next[0] - prior[0], next[1] - prior[1]);
+            if (gap < em * 0.25) joinStrokes(prior, next, em * 0.73);
+          }
+          addCurves(path, 0, 0, 1, strokes, em * 0.028, true);
+        }
+        previous = paths.at(-1).at(-1);
+      }
+
+      if (row === rows - 1 && previous && line.length > 1) {
+        const right = Math.min(width - 12, left + line.length * em + 3);
+        const low = top + (row + 1) * em + em * 0.23;
+        addCurves([previous, [right - em * 0.17, previous[1] - em * 0.025],
+          [right, low - em * 0.38], [right - em * 0.29, low - em * 0.13],
+          [left + line.length * em * 0.59, low],
+          [left + line.length * em * 0.33, low - em * 0.035],
+          [left + line.length * em * 0.25, low + em * 0.032]],
+        0, 0, 1, strokes, em * 0.015, true);
+      }
+    }
+  }
+
+  if (isSignature) writeChristmasSignature();
+  else if (isClassicEnglish) writeEnglish();
+  else if (isLatin) writeLatin(latinText);
+  else writeChinese();
+
+  const segments = [];
+  let distance = 0;
+  for (const { points, brush, taper, mark, x: markX, y: markY, em } of strokes) {
+    if (mark) {
+      segments.push({ mark, x: markX, y: markY, em, start: distance, end: distance + em * 0.37 });
+      distance += em * 0.39;
+      continue;
+    }
+    for (let i = 1; i < points.length; i++) {
+      const [x, y] = points[i - 1];
+      const [endX, endY] = points[i];
+      const length = Math.hypot(endX - x, endY - y);
+      if (length < 0.01) continue;
+      const downstroke = Math.max(0, (endY - y) / length);
+      const swell = taper ? 0.75 + 0.27 * Math.sin(Math.PI * (i - 0.35) / points.length) : 1;
+      const nib = taper ? 1.58 + 0.46 * downstroke : 1.35 + 1.55 * downstroke;
+      const size = nib * brush * swell;
+      segments.push({ x, y, endX, endY, start: distance, end: distance + length, size });
+      distance += length;
+    }
+    distance += taper ? 2.8 : 5;
+  }
+
+  let painted = 0;
+  let index = 0;
+  let written = 0;
+  function paintTo(progress) {
+    const target = distance * progress;
+    while (index < segments.length && painted < target) {
+      const segment = segments[index];
+      if (target <= segment.start) break;
+      if (segment.mark) {
+        if (target < segment.end) break;
+        ink.font = `italic ${segment.em * 0.80}px "Kaiti SC", KaiTi, serif`;
+        ink.textAlign = 'center';
+        ink.textBaseline = 'middle';
+        ink.fillText(segment.mark, segment.x, segment.y);
+        painted = segment.end;
+        index++;
+        continue;
+      }
+      const end = Math.min(target, segment.end);
+      const length = segment.end - segment.start;
+      const from = (Math.max(segment.start, painted) - segment.start) / length;
+      const to = (end - segment.start) / length;
+      const dx = segment.endX - segment.x;
+      const dy = segment.endY - segment.y;
+      ink.lineWidth = segment.size;
+      ink.beginPath();
+      ink.moveTo(segment.x + dx * from, segment.y + dy * from);
+      ink.lineTo(segment.x + dx * to, segment.y + dy * to);
+      ink.stroke();
+      painted = end;
+      if (end >= segment.end) index++;
+    }
+  }
+
+  function resizeInk() {
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    const { width: displayWidth, height: displayHeight } = canvas.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.round(displayWidth * scale));
+    canvas.height = Math.max(1, Math.round(displayHeight * scale));
+    ink.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+    ink.lineCap = ink.lineJoin = 'round';
+    const gradient = ink.createLinearGradient(0, 10, width, height - 12);
+    gradient.addColorStop(0, goldenInk ? '#fffbf2' : '#fffaf6');
+    gradient.addColorStop(0.64, inkTheme ? inkTheme.getPropertyValue('--pink-soft').trim() : '#fff2f7');
+    gradient.addColorStop(1, inkTheme ? inkTheme.getPropertyValue('--pink').trim() : '#ffd2e5');
+    ink.strokeStyle = gradient;
+    ink.fillStyle = gradient;
+    painted = index = 0;
+    paintTo(written);
+  }
+
+  const original = poem.firstElementChild;
+  const echo = original.cloneNode(true);
+  echo.setAttribute('aria-hidden', 'true');
+  poem.append(echo);
+  new ResizeObserver(() => {
+    poem.style.setProperty('--poem-duration', (original.offsetHeight / 13) + 's');
+  }).observe(original);
+  new ResizeObserver(resizeInk).observe(canvas);
+  resizeInk();
+
+  function revealPoem() {
+    canvas.dataset.writing = 'complete';
+    panel.classList.add('revealed');
+  }
+
+  document.addEventListener('noel:tree-ready', event => {
+    let start = event.detail;
+    canvas.dataset.writing = 'active';
+    panel.classList.add('tree-ready');
+    function write(now) {
+      start ??= now;
+      const time = Math.min(1, (now - start) / duration);
+      written = reduce.matches ? 1 : time - 0.104 * Math.sin(time * 2 * Math.PI);
+      paintTo(written);
+      if (written < 1) requestAnimationFrame(write);
+      else revealPoem();
+    }
+    requestAnimationFrame(write);
+  }, { once: true });
+})();
+
+
+/* Web Audio — a warm, fully synthesized Silent Night arrangement + burst audio. */
 (function () {
   'use strict';
   var state = { started: false, soundOn: false };
 
-  /* ---------- Web Audio: Jingle Bells music box + synthesized fireworks ---------- */
-
-  var BPM = 112;
+  /* Silent Night (Franz Xaver Gruber, 1818; public domain) — a quiet felt-piano
+     and music-box arrangement with warm pads, soft plucks, hall reverb and a
+     pulse delay. Everything below is synthesized at runtime with Web Audio. */
+  var BPM = 70;
   var BEAT = 60 / BPM;
-  var LOOP_BEATS = 66;
-  var MELODY = [
-    76, 1, 76, 1, 76, 2, 76, 1, 76, 1, 76, 2, 76, 1, 79, 1, 72, 1, 74, 1, 76, 4,
-    77, 1, 77, 1, 77, 1, 77, 1, 77, 1, 76, 1, 76, 1, 76, 1, 76, 1, 74, 1, 74, 1, 76, 1, 74, 2, 79, 2,
-    76, 1, 76, 1, 76, 2, 76, 1, 76, 1, 76, 2, 76, 1, 79, 1, 72, 1, 74, 1, 76, 4,
-    77, 1, 77, 1, 77, 1, 77, 1, 77, 1, 76, 1, 76, 1, 76, 1, 76, 1, 79, 1, 79, 1, 77, 1, 74, 1, 72, 3
+  var LOOP_BEATS = 72;
+  var LEAD_NOTES = [
+    [67, 1.5], [69, .5], [67, 1], [64, 3],
+    [67, 1.5], [69, .5], [67, 1], [64, 3],
+    [62, 2], [62, 1], [59, 3],
+    [60, 2], [60, 1], [55, 3],
+    [57, 2], [57, 1], [60, 1.5], [59, .5], [57, 1],
+    [55, 1.5], [57, .5], [55, 1], [52, 3],
+    [57, 2], [57, 1], [60, 1.5], [59, .5], [57, 1],
+    [55, 1.5], [57, .5], [55, 1], [52, 3],
+    [62, 2], [62, 1], [65, 1.5], [62, .5], [59, 1],
+    [60, 3], [64, 3],
+    [60, 1.5], [55, .5], [52, 1], [55, 1.5], [53, .5], [50, 1],
+    [48, 3]
   ];
-  var CHORD_TONES = [
-    [60, 64, 67, 72],
-    [53, 57, 60, 65],
-    [55, 59, 62, 67]
+  var BAR_CHORDS = [
+    'C', 'C', 'C', 'C', 'G7', 'G7', 'C', 'C',
+    'F', 'F', 'C', 'C', 'F', 'F', 'C', 'C',
+    'G7', 'G7', 'C', 'C', 'C', 'G7', 'C', 'C'
   ];
-  var CHORD_BY_BAR = [0, 0, 0, 0, 1, 0, 2, 2, 0, 0, 0, 0, 1, 0, 2, 0];
+  var CHORDS = {
+    C: { pad: [48, 55, 64], arp: [60, 64, 67, 72] },
+    G7: { pad: [43, 50, 59, 65], arp: [59, 62, 65, 71] },
+    F: { pad: [41, 48, 57, 60], arp: [57, 60, 65, 69] }
+  };
   var EVENTS = [];
 
   (function buildEvents() {
     var beat = 0;
-    var i;
-    for (i = 0; i < MELODY.length; i += 2) {
-      EVENTS.push({ beat: beat, dur: MELODY[i + 1], midi: MELODY[i], kind: 'melody' });
-      beat += MELODY[i + 1];
+    for (var i = 0; i < LEAD_NOTES.length; i++) {
+      EVENTS.push({ beat: beat, dur: LEAD_NOTES[i][1], midi: LEAD_NOTES[i][0], kind: 'lead' });
+      beat += LEAD_NOTES[i][1];
     }
-    for (var bar = 0; bar < 16; bar++) {
-      var tones = CHORD_TONES[CHORD_BY_BAR[bar]];
-      for (i = 0; i < 4; i++) {
-        EVENTS.push({ beat: bar * 4 + i, dur: 1.4, midi: tones[i], kind: 'arp' });
+    // Warm sustained chord pads, one swell per chord change.
+    for (var bar = 0; bar < BAR_CHORDS.length;) {
+      var name = BAR_CHORDS[bar], end = bar + 1;
+      while (end < BAR_CHORDS.length && BAR_CHORDS[end] === name) end++;
+      var chord = CHORDS[name];
+      for (var j = 0; j < chord.pad.length; j++) {
+        EVENTS.push({ beat: bar * 3, dur: (end - bar) * 3, midi: chord.pad[j], kind: 'pad' });
+      }
+      bar = end;
+    }
+    // Soft harp-like plucks outline the harmony, one per beat of each bar.
+    for (bar = 0; bar < BAR_CHORDS.length; bar++) {
+      var arp = CHORDS[BAR_CHORDS[bar]].arp;
+      for (var step = 0; step < 3; step++) {
+        EVENTS.push({
+          beat: bar * 3 + step, dur: 1,
+          midi: arp[(step + (bar % 2)) % arp.length], kind: 'pluck'
+        });
       }
     }
+    // A distant bell marks each new phrase.
+    var bells = [84, 86, 83, 84, 84];
+    var starts = [0, 24, 36, 48, 60];
+    for (i = 0; i < starts.length; i++) EVENTS.push({ beat: starts[i], dur: 3, midi: bells[i], kind: 'bell' });
     EVENTS.sort(function (a, b) { return a.beat - b.beat; });
   })();
 
   var AudioCtor = window.AudioContext || window.webkitAudioContext;
   var audio = {
     ctx: null, compressor: null, master: null, fxBus: null, musicBus: null, musicIn: null,
-    noise: null, timer: 0, scheduleVersion: 0, eventIndex: 0, loopStart: 0,
+    noise: null, reverb: null, timer: 0, scheduleVersion: 0, eventIndex: 0, loopStart: 0,
     failed: false, created: false
   };
 
@@ -2973,20 +3483,36 @@ const noelPhotoFrames = (() => {
     return buf;
   }
 
+  function makeHallImpulse(c, seconds, decay) {
+    var rate = c.sampleRate;
+    var length = Math.floor(rate * seconds);
+    var impulse = c.createBuffer(2, length, rate);
+    for (var ch = 0; ch < 2; ch++) {
+      var data = impulse.getChannelData(ch);
+      for (var i = 0; i < length; i++) {
+        var t = i / length;
+        var env = Math.pow(1 - t, decay) * (1 - Math.exp(-i / (rate * .016)));
+        data[i] = (Math.random() * 2 - 1) * env;
+      }
+    }
+    return impulse;
+  }
+
   function initAudio() {
     if (audio.ctx || !AudioCtor) return !!audio.ctx;
     try {
       var c = new AudioCtor();
       audio.ctx = c;
       var comp = c.createDynamicsCompressor();
-      if (comp.threshold) comp.threshold.value = -18;
+      if (comp.threshold) comp.threshold.value = -15;
       if (comp.knee) comp.knee.value = 18;
-      if (comp.ratio) comp.ratio.value = 4;
-      if (comp.attack) comp.attack.value = .005;
-      if (comp.release) comp.release.value = .16;
+      if (comp.ratio) comp.ratio.value = 5;
+      if (comp.attack) comp.attack.value = .004;
+      if (comp.release) comp.release.value = .18;
       comp.connect(c.destination);
       audio.compressor = comp;
       audio.noise = makeNoiseBuffer(c, 1.8);
+      audio.reverb = makeHallImpulse(c, 2.7, 2.7);
       audio.created = true;
       return true;
     } catch (err) {
@@ -3010,29 +3536,39 @@ const noelPhotoFrames = (() => {
   function createOutput() {
     var c = audio.ctx;
     var master = c.createGain();
-    master.gain.value = .86;
+    master.gain.value = .84;
     master.connect(audio.compressor);
 
     var fx = c.createGain();
-    fx.gain.value = .62;
+    fx.gain.value = .58;
     fx.connect(master);
 
     var musicBus = c.createGain();
-    musicBus.gain.value = .80;
+    musicBus.gain.value = .86;
     musicBus.connect(master);
 
     var input = c.createGain();
-    input.gain.value = .62;
+    input.gain.value = .74;
 
     var dry = c.createGain();
-    dry.gain.value = .93;
+    dry.gain.value = .90;
     input.connect(dry);
     dry.connect(musicBus);
 
+    if (c.createConvolver && audio.reverb) {
+      var hall = c.createConvolver();
+      hall.buffer = audio.reverb;
+      var hallSend = c.createGain();
+      hallSend.gain.value = .29;
+      input.connect(hallSend);
+      hallSend.connect(hall);
+      hall.connect(musicBus);
+    }
+
     var delay = c.createDelay(1.0);
-    delay.delayTime.value = .31;
+    delay.delayTime.value = .42;
     var wet = c.createGain();
-    wet.gain.value = .32;
+    wet.gain.value = .16;
     input.connect(delay);
     delay.connect(wet);
     wet.connect(musicBus);
@@ -3041,7 +3577,7 @@ const noelPhotoFrames = (() => {
     feedback.gain.value = .23;
     var damp = c.createBiquadFilter();
     damp.type = 'lowpass';
-    damp.frequency.value = 2100;
+    damp.frequency.value = 1900;
     delay.connect(damp);
     damp.connect(feedback);
     feedback.connect(delay);
@@ -3054,10 +3590,7 @@ const noelPhotoFrames = (() => {
 
   function stopOutput() {
     audio.scheduleVersion++;
-    if (audio.timer) {
-      clearInterval(audio.timer);
-      audio.timer = 0;
-    }
+    if (audio.timer) { clearInterval(audio.timer); audio.timer = 0; }
     var c = audio.ctx;
     var oldMaster = audio.master;
     var oldMusic = audio.musicBus;
@@ -3067,7 +3600,7 @@ const noelPhotoFrames = (() => {
       try {
         oldMaster.gain.cancelScheduledValues(now);
         oldMaster.gain.setValueAtTime(oldMaster.gain.value, now);
-        oldMaster.gain.linearRampToValueAtTime(0, now + .018);
+        oldMaster.gain.linearRampToValueAtTime(0, now + .03);
       } catch (err) {
         try { oldMaster.gain.value = 0; } catch (err2) {}
       }
@@ -3075,7 +3608,7 @@ const noelPhotoFrames = (() => {
         try { if (oldMusic) oldMusic.disconnect(); } catch (err) {}
         try { if (oldFx) oldFx.disconnect(); } catch (err) {}
         try { if (oldMaster) oldMaster.disconnect(); } catch (err) {}
-      }, 55);
+      }, 70);
     }
     audio.master = null;
     audio.fxBus = null;
@@ -3083,27 +3616,19 @@ const noelPhotoFrames = (() => {
     audio.musicIn = null;
   }
 
-  function scheduleBell(when, midi, durBeats, level, kind) {
+  function scheduleLead(when, midi, durBeats, level) {
     var c = audio.ctx;
     var f = midiToHz(midi);
-    var tail;
-    var parts;
-    if (kind === 'arp') {
-      tail = 1.5;
-      parts = [[1, 1, 1], [2.006, .085, .32]];
-    } else {
-      tail = Math.max(.95, Math.min(3.15, durBeats * BEAT * 1.22 + .34));
-      parts = [[1, 1, 1], [2.004, .16, .48], [4.02, .044, .22]];
-    }
+    var tail = Math.max(1.75, Math.min(3.45, durBeats * BEAT + 1.55));
+    var parts = [[1, 1, 1], [1.0019, .30, .92], [2.003, .095, .55], [3.006, .034, .36], [4.012, .014, .24]];
     for (var i = 0; i < parts.length; i++) {
       var osc = c.createOscillator();
       var g = c.createGain();
       var decay = tail * parts[i][2];
       osc.type = 'sine';
       osc.frequency.setValueAtTime(f * parts[i][0], when);
-      try { osc.detune.value = (Math.random() * 3 - 1.5); } catch (err) {}
       g.gain.setValueAtTime(.0001, when);
-      g.gain.linearRampToValueAtTime(level * parts[i][1], when + .008);
+      g.gain.linearRampToValueAtTime(level * parts[i][1], when + .01);
       g.gain.exponentialRampToValueAtTime(.0001, when + decay);
       osc.connect(g);
       g.connect(audio.musicIn);
@@ -3112,18 +3637,62 @@ const noelPhotoFrames = (() => {
     }
   }
 
+  function schedulePad(when, midi, durBeats, level) {
+    var c = audio.ctx;
+    var f = midiToHz(midi);
+    var hold = durBeats * BEAT;
+    var lp = c.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 860;
+    lp.Q.value = .3;
+    for (var i = 0; i < 2; i++) {
+      var osc = c.createOscillator();
+      var g = c.createGain();
+      osc.type = i ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(f, when);
+      try { osc.detune.value = i ? 3 : -3; } catch (err) {}
+      g.gain.setValueAtTime(.0001, when);
+      g.gain.linearRampToValueAtTime(level * (i ? .24 : 1), when + Math.min(1.1, hold * .35));
+      g.gain.setValueAtTime(level * (i ? .24 : 1), when + Math.max(.5, hold - .25));
+      g.gain.exponentialRampToValueAtTime(.0001, when + hold + 1.15);
+      osc.connect(g);
+      g.connect(lp);
+      osc.start(when);
+      osc.stop(when + hold + 1.2);
+    }
+    lp.connect(audio.musicIn);
+  }
+
+  function schedulePluck(when, midi, level) {
+    var c = audio.ctx;
+    var f = midiToHz(midi);
+    var parts = [[1, 1, 1], [2.003, .11, .52]];
+    var tail = 1.45;
+    for (var i = 0; i < parts.length; i++) {
+      var osc = c.createOscillator();
+      var g = c.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f * parts[i][0], when);
+      g.gain.setValueAtTime(.0001, when);
+      g.gain.linearRampToValueAtTime(level * parts[i][1], when + .012);
+      g.gain.exponentialRampToValueAtTime(.0001, when + tail * parts[i][2]);
+      osc.connect(g);
+      g.connect(audio.musicIn);
+      osc.start(when);
+      osc.stop(when + tail + .05);
+    }
+  }
+
   function scheduleMusicTick(gen) {
     if (gen !== audio.scheduleVersion || !audio.musicIn || !state.soundOn || !audio.ctx) return;
     var c = audio.ctx;
-    var horizon = c.currentTime + .55;
+    var horizon = c.currentTime + .7;
     var guard = 0;
-    // After a phone locks or a tab is hidden, timers can pause for a long time.
-    // Start a fresh phrase near "now" instead of racing through missed events.
     if (audio.loopStart < c.currentTime - 1) {
-      audio.loopStart = c.currentTime + .08;
+      audio.loopStart = c.currentTime + .1;
       audio.eventIndex = 0;
     }
-    while (guard++ < 600) {
+    while (guard++ < 900) {
       if (audio.eventIndex >= EVENTS.length) {
         audio.eventIndex = 0;
         audio.loopStart += LOOP_BEATS * BEAT;
@@ -3133,7 +3702,10 @@ const noelPhotoFrames = (() => {
       if (when > horizon) break;
       audio.eventIndex++;
       if (when < c.currentTime - .06) continue;
-      scheduleBell(when, ev.midi, ev.dur, ev.kind === 'melody' ? .225 : .057, ev.kind);
+      if (ev.kind === 'lead') scheduleLead(when, ev.midi, ev.dur, .195);
+      else if (ev.kind === 'pad') schedulePad(when, ev.midi, ev.dur, .032);
+      else if (ev.kind === 'pluck') schedulePluck(when, ev.midi, .038);
+      else if (ev.kind === 'bell') scheduleLead(when, ev.midi, ev.dur, .032);
     }
   }
 
@@ -3180,8 +3752,7 @@ const noelPhotoFrames = (() => {
     ng.gain.linearRampToValueAtTime(vol * .55, t0 + .006);
     ng.gain.exponentialRampToValueAtTime(.0001, t0 + noiseDur);
     src.connect(lp); lp.connect(ng); ng.connect(out);
-    var off = Math.random() * .95;
-    src.start(t0, off, noiseDur + .025);
+    src.start(t0, Math.random() * .95, noiseDur + .025);
     src.stop(t0 + noiseDur + .04);
 
     var cr = c.createBufferSource();
@@ -3201,13 +3772,11 @@ const noelPhotoFrames = (() => {
 
     var thump = c.createOscillator();
     thump.type = 'sine';
-    var thumpF0 = (108 + Math.random() * 38) * pitch;
-    var thumpF1 = (42 + Math.random() * 10) * pitch;
-    thump.frequency.setValueAtTime(thumpF0, t0);
-    thump.frequency.exponentialRampToValueAtTime(thumpF1, t0 + .17);
+    thump.frequency.setValueAtTime((108 + Math.random() * 38) * pitch, t0);
+    thump.frequency.exponentialRampToValueAtTime((42 + Math.random() * 10) * pitch, t0 + .17);
     var tg = c.createGain();
     tg.gain.setValueAtTime(.0001, t0);
-    tg.gain.linearRampToValueAtTime(vol * .86, t0 + .011);
+    tg.gain.linearRampToValueAtTime(vol * .85, t0 + .011);
     tg.gain.exponentialRampToValueAtTime(.0001, t0 + .31);
     thump.connect(tg); tg.connect(out);
     thump.start(t0);
@@ -3234,7 +3803,6 @@ const noelPhotoFrames = (() => {
       return false;
     }
   }
-
 
 
   function syncSoundUI() {
@@ -3297,23 +3865,23 @@ const noelPhotoFrames = (() => {
 })();
 
 
-/* Christmas Starlight gift — letter → pink gift → star-dust tree → galaxy.
-   Built on Kevin's Christmas-tree scene; the stage transitions and audio handoff live here. */
+/* Christmas Starlight gift — letter → pink gift → star-dust tree → star bloom.
+   Built on Kevin's open-source scene. This glue handles the stages and audio handoff. */
 (function () {
   'use strict';
   const root = document.documentElement;
   const scene = document.getElementById('scene');
   const giftHint = document.getElementById('gift-hint');
   const treeHint = document.getElementById('tree-hint');
-  const finalName = document.getElementById('final-name');
-  const finalWish = document.getElementById('final-wish');
   let stage = 'letter';
   let giftOpened = false;
-  let galaxy = false;
   let audioUnlocked = false;
+  let blooming = false;
+  let bloomTimer = 0;
 
-  const TREE_HINT = '轻触树身，让星光散开';
-  const GALAXY_HINT = '轻触夜空，让星光回来';
+  const TREE_HINT = '轻轻碰一下树，星光会为你绽开';
+  const BLOOM_HINT = '星光正为你绽开';
+  const TREE_LABEL = '圣诞星愿树已点亮。轻轻碰一下树身，看一场星光绽开。';
 
   function setStage(next) {
     stage = next;
@@ -3337,13 +3905,13 @@ const noelPhotoFrames = (() => {
   }
 
   function revealTree() {
-    if (stage !== 'forming' && stage !== 'tree' && stage !== 'galaxy') return;
-    galaxy = false;
+    if (stage !== 'forming' && stage !== 'tree' && stage !== 'bloom') return;
+    blooming = false;
+    clearTimeout(bloomTimer);
+    bloomTimer = 0;
     setStage('tree');
-    finalName.setAttribute('aria-hidden', 'false');
-    finalWish.setAttribute('aria-hidden', 'false');
     treeHint.textContent = TREE_HINT;
-    scene.setAttribute('aria-label', '圣诞星愿树已点亮。轻触树身，让星光散成星河。');
+    scene.setAttribute('aria-label', TREE_LABEL);
   }
 
   function openGift() {
@@ -3351,6 +3919,27 @@ const noelPhotoFrames = (() => {
     setStage('forming');
     try { window.noelAudio.burst(0); } catch (err) {}
     document.dispatchEvent(new Event('noel:gift-open'));
+  }
+
+  function startStarBloom() {
+    if (blooming || stage !== 'tree') return;
+    blooming = true;
+    setStage('bloom');
+    treeHint.textContent = BLOOM_HINT;
+    scene.setAttribute('aria-label', '星尘正从树上轻轻绽开。');
+    try { if (typeof noelInput !== 'undefined' && !noelInput.browsing) noelInput.browse(true); } catch (err) {}
+    try { window.noelAudio.burst(0); } catch (err) {}
+    clearTimeout(bloomTimer);
+    bloomTimer = window.setTimeout(function () {
+      try { if (typeof noelInput !== 'undefined' && noelInput.browsing) noelInput.browse(false); } catch (err) {}
+      blooming = false;
+      bloomTimer = 0;
+      if (stage === 'bloom') {
+        setStage('tree');
+        treeHint.textContent = TREE_HINT;
+        scene.setAttribute('aria-label', TREE_LABEL);
+      }
+    }, 2350);
   }
 
   function handleSceneTap(x, y) {
@@ -3363,27 +3952,11 @@ const noelPhotoFrames = (() => {
       openGift();
       return;
     }
-    if (stage === 'tree') {
-      galaxy = true;
-      setStage('galaxy');
-      try { if (typeof noelInput !== 'undefined' && !noelInput.browsing) noelInput.browse(true); } catch (err) {}
-      treeHint.textContent = GALAXY_HINT;
-      scene.setAttribute('aria-label', '圣诞树已散成星河。轻触夜空，让星光回到树上。');
-      try { window.noelAudio.burst(Math.max(-1, Math.min(1, x / innerWidth * 2 - 1))); } catch (err) {}
-      return;
-    }
-    if (stage === 'galaxy') {
-      galaxy = false;
-      setStage('tree');
-      try { if (typeof noelInput !== 'undefined' && noelInput.browsing) noelInput.browse(false); } catch (err) {}
-      treeHint.textContent = TREE_HINT;
-      scene.setAttribute('aria-label', '圣诞星愿树已点亮。轻触树身，让星光散成星河。');
-      try { window.noelAudio.burst(Math.max(-1, Math.min(1, x / innerWidth * 2 - 1))); } catch (err) {}
-    }
+    if (stage === 'tree') startStarBloom();
   }
 
   /* Only a short, single-finger press counts as a tap. Dragging still turns the tree
-     through the upstream interaction layer and must never detonate the galaxy. */
+     through the upstream interaction layer and must never trigger the bloom. */
   let tap = null;
   scene.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -3406,9 +3979,12 @@ const noelPhotoFrames = (() => {
     if (tap && e.pointerId === tap.id) tap = null;
   });
   window.addEventListener('blur', function () { tap = null; });
-  window.addEventListener('resize', placeGiftHint, { passive: true });
+  window.addEventListener('resize', function () {
+    placeGiftHint();
+    requestAnimationFrame(placeGiftHint);
+  }, { passive: true });
 
-  /* First real gesture unlocks the synthesized Jingle Bells; no AudioContext exists before it. */
+  /* First real gesture unlocks the synthesized music; no AudioContext exists before it. */
   document.addEventListener('pointerdown', function (e) {
     if (!audioUnlocked && (stage !== 'letter' || e.target.closest('.unseal, .continue'))) unlockAudioOnce();
     if (audioUnlocked) { try { window.noelAudio.wake(); } catch (err) {} }
@@ -3420,7 +3996,7 @@ const noelPhotoFrames = (() => {
     if (document.querySelector('dialog[open]')) return;
     if (e.repeat) return;
     if (stage === 'gift') { e.preventDefault(); openGift(); }
-    else if (stage === 'tree' || stage === 'galaxy') { e.preventDefault(); handleSceneTap(innerWidth / 2, innerHeight / 2); }
+    else if (stage === 'tree') { e.preventDefault(); startStarBloom(); }
   });
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && audioUnlocked) { try { window.noelAudio.wake(); } catch (err) {} }
@@ -3438,27 +4014,27 @@ const noelPhotoFrames = (() => {
   document.addEventListener('noel:gift-ready', function () {
     setStage('gift');
     placeGiftHint();
-    scene.setAttribute('aria-label', '粉色礼物盒。轻触礼物盒，展开你的圣诞星愿树。');
+    scene.setAttribute('aria-label', '粉色礼物盒。轻轻拆开礼物盒，展开你的圣诞星愿树。');
     requestAnimationFrame(placeGiftHint);
   });
   document.addEventListener('noel:gift-open', function () {
     giftOpened = true;
     setStage('forming');
-    scene.setAttribute('aria-label', '星光正在聚成一棵圣诞树。');
+    scene.setAttribute('aria-label', '星光正慢慢聚成一棵圣诞树。');
   });
   document.addEventListener('noel:tree-ready', function () {
     if (!giftOpened) return;
     revealTree();
   });
 
-  // Expose only read-only state for local verification; no controls are added to the page.
-  window.__noelStage = function () { return { stage: stage, galaxy: galaxy, audioUnlocked: audioUnlocked }; };
+  // Read-only state for local verification; no controls are added to the page.
+  window.__noelStage = function () { return { stage: stage, blooming: blooming, audioUnlocked: audioUnlocked }; };
 })();
 
 /*
 This single-file gift adapts code and visual art from open-source projects; all original rights remain with their authors.
 
-Open-source base: https://github.com/kevinlvmercuria-bot/Christmas-tree (paper letter, aurora, reflective pink particle tree and hand-spread galaxy mechanism). License notices from that repository are reproduced below.
+Open-source base: https://github.com/kevinlvmercuria-bot/Christmas-tree (paper letter, aurora, reflective pink particle tree, handwritten greeting and scatter mechanism). License notices from that repository are reproduced below.
 
 Tree particle volume is adapted from Hairu Fan, Interactive Xmas Tree, Copyright (c) 2025 Hairu Fan, MIT License:
 
@@ -3532,7 +4108,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-Changes for this gift: the letter copy, pink closed-gift pause/click stage, particle star topper, denser galaxy scatter, text overlay, synthesized Web Audio Jingle Bells and burst, and single-file offline packaging. MediaPipe gesture model, camera control, photo gallery and uploaded music from upstream are not included.
+Changes for this gift: letter copy and envelope, pink closed-gift pause/click stage, five-point particle star topper, five-ray starburst bloom, typed editorial blessing and handwritten greeting, synthesized Silent Night arrangement (Franz Xaver Gruber, 1818, public domain; C-major melody and rhythm checked against https://www.skoove.com/blog/silent-night-piano-tutorial/ and the ABC transcription at trillian.mit.edu/~jc/music/abc/xmas/Glade_Jul_D/0000), synthesized burst sounds, and single-file offline packaging. MediaPipe gesture model, camera control, photo gallery, uploaded music and workbench from upstream are not included.
 */
 </script>
 </body>
