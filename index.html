@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#030a1c">
+<meta name="theme-color" content="#020711">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +17,7 @@
   * { box-sizing: border-box; }
   html, body {
     width: 100%; height: 100%; margin: 0; padding: 0;
-    overflow: hidden; background: #01040d;
+    overflow: hidden; background: #01030a;
   }
   html { touch-action: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
@@ -32,23 +32,39 @@
   }
   button { font: inherit; -webkit-appearance: none; appearance: none; }
   #app {
-    position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; overflow: hidden; isolation: isolate;
-    background-color: #030a1c;
+    position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0;
+    overflow: hidden; isolation: isolate; background-color: #020711;
     touch-action: none;
   }
   #app::before {
     content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 0; pointer-events: none;
     background:
-      radial-gradient(110% 64% at 50% 62%, rgba(25, 91, 119, .43) 0%, rgba(13, 51, 92, .30) 28%, rgba(7, 26, 56, .10) 56%, rgba(3, 12, 30, 0) 72%),
-      radial-gradient(120% 80% at 50% 36%, #0a2850 0%, #061b3b 32%, #03102a 62%, #010612 100%);
+      radial-gradient(76% 40% at 81% 27%, rgba(61, 64, 154, .24) 0%, rgba(22, 35, 93, .09) 38%, transparent 74%),
+      radial-gradient(78% 42% at 13% 65%, rgba(18, 119, 145, .22) 0%, rgba(12, 62, 100, .07) 42%, transparent 74%),
+      radial-gradient(124% 82% at 50% 34%, #0a2148 0%, #061735 34%, #030d20 60%, #01050e 100%);
+  }
+  #aurora {
+    position: absolute; z-index: 1; top: -25%; left: -36%; width: 172%; height: 162%;
+    pointer-events: none; opacity: .85; transform-origin: 50% 50%;
+    transform: translate3d(-2%, -1%, 0) rotate(-18deg) scale(1.08);
+    background:
+      radial-gradient(34% 12% at 56% 31%, rgba(77, 233, 195, .26) 0%, rgba(64, 170, 219, .10) 35%, transparent 72%),
+      radial-gradient(42% 9% at 45% 53%, rgba(67, 163, 255, .20) 0%, rgba(51, 108, 211, .075) 40%, transparent 75%),
+      radial-gradient(36% 11% at 64% 69%, rgba(48, 211, 189, .17) 0%, transparent 72%),
+      radial-gradient(34% 12% at 32% 79%, rgba(118, 109, 226, .14) 0%, transparent 73%);
+    animation: auroraSway 19s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+  @keyframes auroraSway {
+    from { transform: translate3d(-2%, -1%, 0) rotate(-18deg) scale(1.08); opacity: .78; }
+    to { transform: translate3d(2%, 1.5%, 0) rotate(-15deg) scale(1.14); opacity: 1; }
   }
   #app::after {
     content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 3; pointer-events: none;
     background:
-      radial-gradient(85% 50% at 50% 100%, rgba(6, 29, 54, .22), transparent 68%),
-      radial-gradient(45% 34% at 86% 11%, rgba(42, 74, 137, .17), transparent 72%),
-      radial-gradient(40% 30% at 9% 72%, rgba(25, 79, 104, .12), transparent 72%),
-      radial-gradient(130% 100% at 50% 50%, transparent 50%, rgba(0, 3, 12, .5) 100%);
+      radial-gradient(92% 54% at 50% 100%, rgba(2, 12, 27, .36), transparent 68%),
+      radial-gradient(56% 27% at 50% 0%, rgba(0, 5, 16, .38), transparent 76%),
+      radial-gradient(132% 98% at 50% 47%, transparent 47%, rgba(0, 2, 9, .58) 100%);
   }
   #sky {
     position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 2; display: block;
@@ -59,80 +75,97 @@
   }
   .name {
     position: absolute; left: 0; right: 0;
-    top: calc(env(safe-area-inset-top, 0px) + clamp(60px, 8.2vh, 86px));
-    margin: 0; padding: 0 20px;
-    text-align: center; text-indent: .22em;
-    font-size: clamp(32px, 8.8vw, 58px);
-    line-height: 1.24; font-weight: 500; letter-spacing: .22em;
-    color: #ffedca;
+    top: calc(env(safe-area-inset-top, 0px) + clamp(58px, 8.2vh, 84px));
+    margin: 0; padding: 0 18px;
+    text-align: center; text-indent: .28em;
+    font-size: clamp(38px, 10.4vw, 62px);
+    line-height: 1.2; font-weight: 400; letter-spacing: .28em;
+    color: #ffefd2;
     opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(.965);
-    filter: blur(9px);
-    transition: opacity 1.05s ease, transform 1.15s cubic-bezier(.22, .8, .2, 1), filter 1.05s ease;
-    text-shadow: 0 0 12px rgba(255, 215, 145, .55), 0 0 30px rgba(255, 179, 88, .35), 0 0 72px rgba(84, 201, 165, .14);
+    transform: translate3d(0, 14px, 0) scale(.95);
+    filter: blur(12px);
+    transition: opacity 1.35s ease, transform 1.45s cubic-bezier(.22, .8, .2, 1), filter 1.25s ease;
+    text-shadow:
+      0 0 10px rgba(255, 244, 214, .56),
+      0 0 26px rgba(255, 211, 125, .32),
+      0 0 64px rgba(255, 170, 76, .16),
+      0 0 112px rgba(74, 230, 180, .10);
+    will-change: transform, opacity, filter;
   }
   .name.show {
     opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0);
   }
   .wish {
     position: absolute; left: 0; right: 0;
-    bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(32px, 4.4vh, 46px));
-    margin: 0; padding: 0 16px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(28px, 4vh, 42px));
+    margin: 0; padding: 0 12px;
     text-align: center;
-    font-size: clamp(14px, 4.35vw, 23px);
-    line-height: 1.62; font-weight: 400; letter-spacing: .065em; text-indent: .065em;
-    color: #fff4df;
+    font-size: clamp(13px, 3.95vw, 21px);
+    line-height: 1.68; font-weight: 400; letter-spacing: .07em; text-indent: .07em;
+    color: #fff3da;
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(.975);
-    filter: blur(9px);
-    transition: opacity 1.25s ease, transform 1.3s cubic-bezier(.22, .8, .2, 1), filter 1.2s ease;
-    text-shadow: 0 0 10px rgba(255, 227, 173, .5), 0 0 26px rgba(255, 184, 98, .35), 0 1px 2px rgba(0, 3, 12, .55);
+    transform: translate3d(0, 13px, 0) scale(.975);
+    filter: blur(10px);
+    transition: opacity 1.35s ease, transform 1.4s cubic-bezier(.22, .8, .2, 1), filter 1.3s ease;
+    text-shadow:
+      0 0 10px rgba(255, 230, 180, .54),
+      0 0 28px rgba(255, 187, 101, .32),
+      0 1px 2px rgba(0, 3, 12, .62);
     isolation: isolate;
   }
+  .wish span { display: inline-block; position: relative; z-index: 1; }
   .wish.show {
     opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0);
   }
   .wish::before {
     content: ""; position: absolute; z-index: -1; left: 50%; top: 50%;
-    width: min(96vw, 560px); height: 120px;
+    width: min(104vw, 650px); height: 144px;
     transform: translate(-50%, -50%);
-    background: radial-gradient(ellipse at center, rgba(255, 191, 106, .24) 0%, rgba(255, 191, 106, .08) 36%, rgba(255, 191, 106, 0) 70%);
-    opacity: 0; transition: opacity 1.8s ease; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(255, 198, 112, .24) 0%, rgba(255, 191, 106, .075) 36%, rgba(255, 191, 106, 0) 70%);
+    opacity: 0; transition: opacity 1.9s ease; pointer-events: none;
   }
   .wish.show::before {
     opacity: 1; animation: wishHalo 4.8s ease-in-out infinite alternate;
   }
+  .wish::after {
+    content: ""; position: absolute; left: 50%; bottom: -10px;
+    width: 88px; height: 1px; transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, rgba(255, 224, 170, .76), transparent);
+    opacity: 0; transition: opacity 1.9s ease .2s; pointer-events: none;
+  }
+  .wish.show::after { opacity: .9; }
   @keyframes wishHalo {
     from { opacity: .62; transform: translate(-50%, -50%) scale(.96); }
-    to { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1.055); }
   }
   .entry {
     position: absolute; left: 50%; top: 50%;
     transform: translate(-50%, -50%);
     padding: 12px 25px 12px 33px;
-    border: 1px solid rgba(213, 231, 255, .16);
+    border: 1px solid rgba(203, 231, 255, .14);
     border-radius: 999px;
-    background: rgba(6, 20, 44, .22);
-    color: #e2eeff;
+    background: rgba(4, 13, 30, .30);
+    color: #e3f0ff;
     font-size: 15px; line-height: 1; font-weight: 400; letter-spacing: .34em;
     white-space: nowrap;
-    opacity: .56;
-    text-shadow: 0 0 18px rgba(161, 213, 255, .36), 0 1px 2px rgba(0, 3, 12, .65);
-    box-shadow: 0 0 34px rgba(56, 129, 200, .07), inset 0 0 16px rgba(200, 229, 255, .025);
-    animation: entryBreath 3.8s ease-in-out infinite;
-    transition: opacity .65s ease, transform .8s cubic-bezier(.3, .1, .2, 1), filter .65s ease;
+    opacity: .55;
+    text-shadow: 0 0 18px rgba(161, 223, 255, .40), 0 1px 2px rgba(0, 3, 12, .72);
+    box-shadow: 0 0 38px rgba(58, 161, 216, .08), inset 0 0 18px rgba(200, 231, 255, .03);
+    animation: entryBreath 4s ease-in-out infinite;
+    transition: opacity .75s ease, transform .9s cubic-bezier(.3, .1, .2, 1), filter .75s ease;
     pointer-events: none;
+    cursor: pointer;
   }
   .entry.is-gone {
-    animation: none; opacity: 0; filter: blur(7px);
-    transform: translate(-50%, -47%) scale(.97);
+    animation: none; opacity: 0; filter: blur(8px);
+    transform: translate(-50%, -46%) scale(.95);
   }
   .entry:focus-visible {
-    outline: 2px solid rgba(255, 235, 195, .58); outline-offset: 4px;
+    outline: 2px solid rgba(255, 235, 195, .60); outline-offset: 4px;
   }
   @keyframes entryBreath {
-    0%, 100% { opacity: .47; }
-    50% { opacity: .8; }
+    0%, 100% { opacity: .43; }
+    50% { opacity: .78; }
   }
   #playfield {
     position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 10;
@@ -146,11 +179,12 @@
     width: 46px; height: 46px; padding: 0;
     display: flex; align-items: center; justify-content: center;
     border-radius: 50%;
-    border: 1px solid rgba(210, 229, 255, .16);
-    background: rgba(6, 20, 46, .40);
-    color: rgba(228, 240, 255, .82);
+    border: 1px solid rgba(205, 230, 255, .16);
+    background: rgba(5, 17, 39, .42);
+    color: rgba(228, 241, 255, .84);
     cursor: pointer; touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 0 22px rgba(34, 121, 158, .09), inset 0 0 18px rgba(190, 230, 255, .025);
     transition: background .25s ease, border-color .25s ease, color .25s ease, opacity .35s ease, transform .18s ease;
   }
   .sound svg {
@@ -165,30 +199,45 @@
   .sound:disabled { opacity: .52; cursor: default; }
   .sound:focus-visible { outline: 2px solid rgba(255, 225, 165, .86); outline-offset: 4px; }
   @media (hover: hover) {
-    .sound:not(:disabled):hover { background: rgba(20, 44, 82, .64); border-color: rgba(226, 240, 255, .3); color: #fff; }
+    .sound:not(:disabled):hover { background: rgba(17, 42, 77, .70); border-color: rgba(226, 240, 255, .32); color: #fff; }
+    .entry:not(.is-gone):hover { opacity: .9; border-color: rgba(222, 240, 255, .30); }
   }
   .sound:not(:disabled):active { transform: scale(.94); }
   @media (prefers-reduced-motion: reduce) {
-    .entry { animation: none; opacity: .68; }
+    #aurora { animation: none; }
+    .entry { animation: none; opacity: .65; }
     .wish.show::before { animation: none; }
   }
   @media (max-width: 340px) {
-    .wish { letter-spacing: .02em; text-indent: .02em; }
+    .name { letter-spacing: .23em; text-indent: .23em; }
+    .wish { letter-spacing: .025em; text-indent: .025em; }
   }
-  @media (max-height: 560px) {
-    .name { letter-spacing: .18em; text-indent: .18em; }
+  @media (orientation: landscape) and (max-height: 520px) {
+    .name {
+      top: calc(env(safe-area-inset-top, 0px) + 20px);
+      font-size: clamp(30px, 7.2vw, 48px);
+      letter-spacing: .2em; text-indent: .2em;
+    }
+    .wish {
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+      font-size: clamp(13px, 2.6vw, 18px);
+    }
+    .wish::after { bottom: -6px; }
+    .entry { padding: 10px 22px 10px 29px; }
   }
+
 </style>
 </head>
 <body>
 <div id="app" data-fireworks="0">
+  <div id="aurora" aria-hidden="true"></div>
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="ui">
     <h1 id="name" class="name" aria-hidden="true">梁艳熙</h1>
     <p id="wish" class="wish" aria-hidden="true"><span>圣诞快乐，祝梁大美女天天开心呀</span></p>
     <button id="entry" class="entry" type="button">点一下</button>
   </div>
-  <main id="playfield" aria-label="圣诞夜空，点一下开始，之后每次点击放一朵烟花"></main>
+  <main id="playfield" aria-label="圣诞夜空，点一下开始，之后每次点击放一朵烟花；按住左右拖动可以转动星尘树"></main>
   <button id="sound" class="sound" type="button" disabled aria-label="静音" title="静音">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path class="spk" d="M4 9.6h3.2L11.6 6v12l-4.4-3.6H4z"/>
@@ -203,13 +252,9 @@
   'use strict';
 
   var TAU = Math.PI * 2;
-  var GESTURE_MAX_MS = 450;
+  var GESTURE_MAX_MS = 480;
   var GESTURE_MAX_DIST = 12;
-  var TREE_TURNS = 2.82;
-  var TIER_MULT = [1, 0.82, 0.66, 0.52];
-  var GREEN_NAMES = ['emerald', 'mint', 'green', 'teal', 'lime', 'white'];
-  var GREEN_WEIGHTS = [0.25, 0.17, 0.22, 0.14, 0.09, 0.13];
-
+  var TIER_MULT = [1, 0.8, 0.63, 0.48];
   var REDUCED = false;
   try {
     REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -228,44 +273,47 @@
     W: 0, H: 0, dpr: 1,
     tier: 0, quality: 1,
     time: 0,
-    started: false,
-    soundOn: false,
+    started: false, soundOn: false,
     fireworkCount: 0,
-    treePower: 0.68,
-    treeBoost: 0,
-    lastPalette: -1
+    treePower: 0.78, treeBoost: 0,
+    yaw: 0,
+    lastPalette: -1,
+    pulseActive: false, pulseAge: 0
   };
 
   var tree = {
-    cx: 0, topLimit: 0, bottomLimit: 0, starY: 0, starR: 12,
-    tipY: 0, baseY: 0, treeH: 0, baseR: 100, persp: 320
+    cx: 0, starY: 0, starR: 20,
+    tipY: 0, baseY: 0, treeH: 500, baseR: 130,
+    persp: 430, maxDroop: 22, scale: 1
   };
 
   var stars = [];
+  var bokeh = [];
   var snow = [];
-  var helix = [];
-  var dustSpecks = [];
-  var groundSpecks = [];
+  var needles = [];
+  var haze = [];
+  var beads = [];
+  var gems = [];
+  var starDust = [];
+  var ground = [];
   var bursts = [];
   var revealTimers = { name: 0, wish: 0 };
 
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
-  function randRange(lo, hi) { return lo + Math.random() * (hi - lo); }
 
   function mulberry32(seed) {
     var a = seed >>> 0;
     return function () {
       a = (a + 0x6D2B79F5) >>> 0;
       var t = a;
-      t = Math.imul(t ^ (t >>> 15), 1 | t);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t = (t + Math.imul(t ^ (t >>> 7), t | 61)) ^ t;
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
 
   function weightedPick(rng, names, weights) {
-    var r = rng();
-    var sum = 0;
+    var r = rng(), sum = 0;
     for (var i = 0; i < names.length; i++) {
       sum += weights[i];
       if (r <= sum) return names[i];
@@ -273,27 +321,28 @@
     return names[names.length - 1];
   }
 
-  /* ---------- pre-rendered light sprites (no image or font requests) ---------- */
+  /* ---------- pre-rendered light sprites: no network, no fonts, no images ---------- */
 
   var COLOR_DEFS = {
-    pine: '25, 137, 108',
-    green: '42, 203, 139',
-    emerald: '76, 242, 177',
-    mint: '148, 255, 208',
-    teal: '70, 226, 208',
-    lime: '191, 246, 150',
-    white: '231, 255, 242',
-    gold: '255, 216, 144',
-    ivory: '255, 245, 220',
-    ice: '190, 224, 255',
-    sky: '127, 214, 255',
-    aqua: '108, 244, 211',
-    rose: '255, 135, 165',
-    blush: '255, 214, 207',
-    peach: '255, 187, 147',
-    violet: '216, 162, 255',
-    coral: '255, 144, 112',
-    pearl: '255, 239, 222'
+    pine: '14, 79, 91',
+    green: '24, 178, 132',
+    emerald: '54, 238, 171',
+    mint: '144, 255, 210',
+    teal: '42, 216, 199',
+    lime: '179, 244, 153',
+    aqua: '97, 238, 224',
+    sky: '118, 199, 255',
+    ice: '175, 225, 255',
+    ivory: '255, 244, 213',
+    gold: '255, 211, 124',
+    amber: '255, 179, 95',
+    pearl: '235, 247, 255',
+    white: '224, 246, 255',
+    rose: '255, 148, 174',
+    blush: '255, 205, 198',
+    violet: '178, 152, 255',
+    coral: '255, 156, 125',
+    peach: '255, 194, 155'
   };
 
   function makeGlow(rgb) {
@@ -303,14 +352,16 @@
     var g = c.getContext('2d');
     var grad = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
     grad.addColorStop(0, 'rgba(' + rgb + ', 1)');
-    grad.addColorStop(.12, 'rgba(' + rgb + ', .97)');
-    grad.addColorStop(.24, 'rgba(' + rgb + ', .62)');
-    grad.addColorStop(.44, 'rgba(' + rgb + ', .22)');
-    grad.addColorStop(.70, 'rgba(' + rgb + ', .045)');
+    grad.addColorStop(.055, 'rgba(' + rgb + ', 1)');
+    grad.addColorStop(.115, 'rgba(' + rgb + ', .86)');
+    grad.addColorStop(.21, 'rgba(' + rgb + ', .48)');
+    grad.addColorStop(.36, 'rgba(' + rgb + ', .19)');
+    grad.addColorStop(.56, 'rgba(' + rgb + ', .060)');
+    grad.addColorStop(.78, 'rgba(' + rgb + ', .014)');
     grad.addColorStop(1, 'rgba(' + rgb + ', 0)');
     g.fillStyle = grad;
     g.fillRect(0, 0, S, S);
-    return { canvas: c, css: 'rgb(' + rgb + ')', rgb: rgb };
+    return { canvas: c, rgb: rgb, css: 'rgb(' + rgb + ')' };
   }
 
   var SPR = {};
@@ -320,20 +371,79 @@
     }
   })();
 
-  function makeStarSprite() {
-    var S = 256;
+  function makeSparkSprite() {
+    var S = 128, m = S / 2;
     var c = document.createElement('canvas');
     c.width = S; c.height = S;
     var g = c.getContext('2d');
-    var m = S / 2;
-
     var halo = g.createRadialGradient(m, m, 0, m, m, m);
-    halo.addColorStop(0, 'rgba(255, 247, 212, 1)');
-    halo.addColorStop(.09, 'rgba(255, 225, 148, .94)');
-    halo.addColorStop(.19, 'rgba(255, 196, 100, .44)');
-    halo.addColorStop(.38, 'rgba(255, 167, 73, .12)');
-    halo.addColorStop(.70, 'rgba(255, 151, 62, .025)');
-    halo.addColorStop(1, 'rgba(255, 151, 62, 0)');
+    halo.addColorStop(0, 'rgba(255,255,252,1)');
+    halo.addColorStop(.065, 'rgba(255,255,250,.98)');
+    halo.addColorStop(.15, 'rgba(229,248,255,.48)');
+    halo.addColorStop(.33, 'rgba(180,230,255,.10)');
+    halo.addColorStop(.62, 'rgba(160,210,255,.018)');
+    halo.addColorStop(1, 'rgba(150,200,255,0)');
+    g.fillStyle = halo;
+    g.fillRect(0, 0, S, S);
+    function ray(angle, length, width, alpha) {
+      g.save();
+      g.translate(m, m);
+      g.rotate(angle);
+      var lg = g.createLinearGradient(-length, 0, length, 0);
+      lg.addColorStop(0, 'rgba(220,242,255,0)');
+      lg.addColorStop(.31, 'rgba(231,247,255,.025)');
+      lg.addColorStop(.455, 'rgba(245,252,255,' + (alpha * .50) + ')');
+      lg.addColorStop(.5, 'rgba(255,255,255,' + alpha + ')');
+      lg.addColorStop(.545, 'rgba(245,252,255,' + (alpha * .50) + ')');
+      lg.addColorStop(.69, 'rgba(231,247,255,.025)');
+      lg.addColorStop(1, 'rgba(220,242,255,0)');
+      g.fillStyle = lg;
+      g.beginPath();
+      g.moveTo(-length, 0);
+      g.quadraticCurveTo(0, -width, length, 0);
+      g.quadraticCurveTo(0, width, -length, 0);
+      g.closePath();
+      g.fill();
+      g.restore();
+    }
+    ray(0, 62, 2.6, .98);
+    ray(Math.PI / 2, 62, 2.6, .98);
+    ray(Math.PI / 4, 31, 1.45, .50);
+    ray(-Math.PI / 4, 31, 1.45, .50);
+    return c;
+  }
+
+  function makeRingSprite() {
+    var S = 128, m = S / 2;
+    var c = document.createElement('canvas');
+    c.width = S; c.height = S;
+    var g = c.getContext('2d');
+    var grad = g.createRadialGradient(m, m, 0, m, m, m);
+    grad.addColorStop(0, 'rgba(210,246,255,0)');
+    grad.addColorStop(.58, 'rgba(210,246,255,0)');
+    grad.addColorStop(.67, 'rgba(196,242,255,.07)');
+    grad.addColorStop(.75, 'rgba(218,249,255,.34)');
+    grad.addColorStop(.79, 'rgba(244,253,255,.84)');
+    grad.addColorStop(.83, 'rgba(214,248,255,.35)');
+    grad.addColorStop(.90, 'rgba(196,238,255,.07)');
+    grad.addColorStop(1, 'rgba(190,236,255,0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, S, S);
+    return c;
+  }
+
+  function makeStarSprite() {
+    var S = 256, m = S / 2;
+    var c = document.createElement('canvas');
+    c.width = S; c.height = S;
+    var g = c.getContext('2d');
+    var halo = g.createRadialGradient(m, m, 0, m, m, m);
+    halo.addColorStop(0, 'rgba(255,250,226,1)');
+    halo.addColorStop(.06, 'rgba(255,232,168,.98)');
+    halo.addColorStop(.15, 'rgba(255,204,128,.56)');
+    halo.addColorStop(.30, 'rgba(255,176,86,.16)');
+    halo.addColorStop(.58, 'rgba(255,158,72,.035)');
+    halo.addColorStop(1, 'rgba(255,151,62,0)');
     g.fillStyle = halo;
     g.fillRect(0, 0, S, S);
 
@@ -342,13 +452,15 @@
       g.translate(m, m);
       g.rotate(angle);
       var lg = g.createLinearGradient(-length, 0, length, 0);
-      lg.addColorStop(0, 'rgba(255, 238, 191, 0)');
-      lg.addColorStop(.36, 'rgba(255, 238, 191, .07)');
-      lg.addColorStop(.465, 'rgba(255, 243, 205, ' + alpha + ')');
-      lg.addColorStop(.5, 'rgba(255, 251, 231, ' + alpha + ')');
-      lg.addColorStop(.535, 'rgba(255, 243, 205, ' + alpha + ')');
-      lg.addColorStop(.64, 'rgba(255, 238, 191, .07)');
-      lg.addColorStop(1, 'rgba(255, 238, 191, 0)');
+      lg.addColorStop(0, 'rgba(255,238,191,0)');
+      lg.addColorStop(.31, 'rgba(255,238,191,.025)');
+      lg.addColorStop(.44, 'rgba(255,243,205,' + (alpha * .19) + ')');
+      lg.addColorStop(.485, 'rgba(255,244,207,' + (alpha * .8) + ')');
+      lg.addColorStop(.5, 'rgba(255,252,234,' + alpha + ')');
+      lg.addColorStop(.515, 'rgba(255,244,207,' + (alpha * .8) + ')');
+      lg.addColorStop(.56, 'rgba(255,243,205,' + (alpha * .19) + ')');
+      lg.addColorStop(.69, 'rgba(255,238,191,.025)');
+      lg.addColorStop(1, 'rgba(255,238,191,0)');
       g.fillStyle = lg;
       g.beginPath();
       g.moveTo(-length, 0);
@@ -359,47 +471,55 @@
       g.restore();
     }
 
-    ray(0, 124, 5.0, .92);
-    ray(Math.PI / 2, 118, 4.4, .86);
-    ray(Math.PI / 4, 62, 2.3, .43);
-    ray(-Math.PI / 4, 62, 2.3, .43);
-    ray(Math.PI / 12, 42, 1.3, .26);
-    ray(-Math.PI / 12, 42, 1.3, .26);
+    ray(0, 124, 5.6, .97);
+    ray(Math.PI / 2, 121, 5.0, .91);
+    ray(Math.PI / 4, 78, 3.0, .58);
+    ray(-Math.PI / 4, 78, 3.0, .58);
+    ray(Math.PI / 12, 53, 1.9, .33);
+    ray(-Math.PI / 12, 53, 1.9, .33);
 
     g.save();
     g.translate(m, m);
     g.beginPath();
     for (var i = 0; i < 10; i++) {
       var a = -Math.PI / 2 + i * Math.PI / 5;
-      var rr = (i % 2 === 0) ? 39 : 15.5;
+      var rr = (i % 2 === 0) ? 40 : 15.5;
       var px = Math.cos(a) * rr, py = Math.sin(a) * rr;
       if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
     }
     g.closePath();
-    var sg = g.createRadialGradient(0, -5, 2, 0, 0, 44);
-    sg.addColorStop(0, '#fffdf3');
-    sg.addColorStop(.42, '#ffe9ab');
-    sg.addColorStop(1, '#ffd175');
+    var sg = g.createRadialGradient(0, -5, 2, 0, 0, 45);
+    sg.addColorStop(0, '#fffdf4');
+    sg.addColorStop(.42, '#ffecb2');
+    sg.addColorStop(1, '#ffd176');
     g.fillStyle = sg;
     g.fill();
     g.beginPath();
-    g.arc(0, 0, 11, 0, TAU);
-    g.fillStyle = 'rgba(255, 255, 248, .96)';
+    g.arc(0, 0, 11.5, 0, TAU);
+    g.fillStyle = 'rgba(255,255,248,.98)';
     g.fill();
     g.restore();
-
     return c;
   }
 
+  var sparkSprite = makeSparkSprite();
+  var ringSprite = makeRingSprite();
   var starSprite = makeStarSprite();
 
+  var RIBBONS = [
+    { turns: 2.22, phase: .50, radius: .86, glowColor: 'gold', glowAlpha: .060, coreRgb: '255,246,217', coreAlpha: .36, glowWidth: 6.6, coreWidth: 1.15, speed: .020, beadCount: 98, beadCols: ['gold', 'ivory', 'gold', 'mint'], beadSize: [6.0, 11.5] },
+    { turns: 2.36, phase: 2.35, radius: .90, glowColor: 'emerald', glowAlpha: .052, coreRgb: '157,255,220', coreAlpha: .25, glowWidth: 5.3, coreWidth: .90, speed: .015, beadCount: 78, beadCols: ['mint', 'emerald', 'ivory', 'aqua'], beadSize: [4.8, 9.5] },
+    { turns: 2.12, phase: 4.25, radius: .83, glowColor: 'aqua', glowAlpha: .056, coreRgb: '175,247,255', coreAlpha: .23, glowWidth: 5.0, coreWidth: .86, speed: .014, beadCount: 70, beadCols: ['aqua', 'mint', 'ivory', 'teal'], beadSize: [4.4, 8.8] }
+  ];
+
   var PALETTES = [
-    { name: 'champagne', cols: ['gold', 'ivory', 'mint'] },
-    { name: 'rose', cols: ['rose', 'blush', 'violet'] },
-    { name: 'aurora', cols: ['aqua', 'sky', 'mint'] },
-    { name: 'coral', cols: ['coral', 'peach', 'ivory'] },
-    { name: 'starlight', cols: ['ice', 'sky', 'ivory'] },
-    { name: 'sugar', cols: ['violet', 'rose', 'ice'] }
+    { name: 'aurora', cols: ['aqua', 'sky', 'mint', 'ice', 'ivory'] },
+    { name: 'rosegold', cols: ['rose', 'blush', 'gold', 'ivory', 'peach'] },
+    { name: 'champagne', cols: ['gold', 'ivory', 'mint', 'amber', 'pearl'] },
+    { name: 'emerald', cols: ['emerald', 'mint', 'teal', 'ivory', 'lime'] },
+    { name: 'violet', cols: ['violet', 'rose', 'blush', 'ice', 'pearl'] },
+    { name: 'winter', cols: ['ice', 'sky', 'pearl', 'aqua', 'ivory'] },
+    { name: 'coral', cols: ['coral', 'peach', 'gold', 'ivory', 'rose'] }
   ];
 
   function getPalette(n) {
@@ -411,13 +531,7 @@
       do { p = Math.floor(Math.random() * PALETTES.length); } while (p === state.lastPalette && PALETTES.length > 1);
     }
     state.lastPalette = p;
-    var base = PALETTES[p];
-    return {
-      name: base.name,
-      cols: [SPR[base.cols[0]], SPR[base.cols[1]], SPR[base.cols[2]]],
-      gold: SPR.gold,
-      ivory: SPR.ivory
-    };
+    return PALETTES[p];
   }
 
   /* ---------- scene construction ---------- */
@@ -425,8 +539,8 @@
   function currentQuality() {
     var dprCap = Math.min(window.devicePixelRatio || 1, 2);
     var raw = Math.sqrt((state.W * state.H * dprCap * dprCap) / (390 * 844 * 4));
-    raw = clamp(raw, .55, 1.18);
-    return raw * TIER_MULT[state.tier] * (REDUCED ? .84 : 1);
+    raw = clamp(raw, .58, 1.16);
+    return raw * TIER_MULT[state.tier];
   }
 
   function rebuildScene() {
@@ -435,132 +549,207 @@
     app.dataset.quality = String(state.tier);
     var rng = mulberry32((0xC0FFEE ^ Math.imul(state.tier + 1, 0x9E3779B1)) >>> 0);
     buildStars(rng);
-    buildSnow(rng);
     buildTree(rng);
-    app.dataset.particles = String(stars.length + snow.length + helix.length + dustSpecks.length + groundSpecks.length);
+    app.dataset.particles = String(stars.length + bokeh.length + snow.length + needles.length + haze.length + beads.length + gems.length + starDust.length + ground.length);
   }
 
   function buildStars(rng) {
-    stars = [];
-    var count = Math.max(28, Math.round(66 * state.quality));
+    stars = []; bokeh = []; snow = [];
+    var W = state.W, H = state.H, q = state.quality;
+    var count = Math.max(36, Math.round(112 * q));
     for (var i = 0; i < count; i++) {
+      var big = rng() < .095;
       stars.push({
-        x: rng() * state.W,
-        y: state.H * (.02 + Math.pow(rng(), 1.12) * .88),
-        size: .65 + rng() * 1.45,
-        alpha: .16 + rng() * .55,
-        tw: rng() * TAU,
-        twSpeed: .35 + rng() * 1.6,
-        glow: rng() < .14
+        x: rng() * W,
+        y: rng() * H * .92,
+        size: big ? 1.7 + rng() * 1.3 : .72 + Math.pow(rng(), 1.8) * 1.4,
+        alpha: big ? .46 + rng() * .36 : .24 + rng() * .53,
+        ph: rng() * TAU, spd: .35 + rng() * 1.7,
+        col: rng() < .3 ? 'ice' : 'pearl',
+        big: big
       });
     }
-  }
 
-  function buildSnow(rng) {
-    snow = [];
-    var count = Math.max(16, Math.round(30 * state.quality));
-    for (var i = 0; i < count; i++) {
+    var bc = ['ice', 'teal', 'sky', 'violet', 'gold', 'aqua'];
+    var bn = Math.max(8, Math.round(20 * q));
+    for (i = 0; i < bn; i++) {
+      bokeh.push({
+        x: rng() * W,
+        y: H * (.05 + Math.pow(rng(), 1.1) * .80),
+        size: 14 + Math.pow(rng(), 1.65) * 64,
+        alpha: .025 + rng() * .075,
+        col: bc[Math.floor(rng() * bc.length)],
+        ph: rng() * TAU, rate: .05 + rng() * .16, dx: 3 + rng() * 11,
+        tw: .3 + rng() * .7, tws: rng() * TAU
+      });
+    }
+
+    var sn = Math.max(14, Math.round(25 * q));
+    for (i = 0; i < sn; i++) {
       snow.push({
-        x: rng() * state.W,
-        y: rng() * state.H,
-        r: .65 + rng() * 1.55,
-        vy: state.H * (.010 + rng() * .018) * (REDUCED ? .35 : 1),
-        amp: state.W * (.004 + rng() * .014) * (REDUCED ? .4 : 1),
+        x: rng() * W,
+        y: rng() * H,
+        r: .68 + rng() * 1.5,
+        vy: H * (.011 + rng() * .019) * (REDUCED ? .35 : 1),
+        amp: W * (.004 + rng() * .013) * (REDUCED ? .4 : 1),
         sway: .45 + rng() * .85,
         phase: rng() * TAU,
-        alpha: .24 + rng() * .4,
-        color: rng() < .3 ? SPR.ice : SPR.white
+        alpha: .22 + rng() * .4,
+        color: rng() < .45 ? SPR.ice : SPR.white
       });
     }
   }
 
   function buildTree(rng) {
-    helix = [];
-    dustSpecks = [];
-    groundSpecks = [];
-    if (tree.baseR <= 0) return;
+    needles = []; haze = []; beads = []; gems = []; starDust = []; ground = [];
+    var q = state.quality, HT = tree.treeH, BR = tree.baseR;
+    var k = clamp(BR / 140, .74, 1.18);
+    tree.scale = k;
 
-    var q = state.quality;
-    var per = Math.max(32, Math.round(94 * q));
-    var h, i;
+    var NEEDLE_COLS = ['emerald', 'mint', 'green', 'ivory', 'teal', 'lime', 'aqua', 'gold', 'ice'];
+    var NEEDLE_W = [.255, .20, .16, .105, .08, .06, .045, .045, .05];
+    var n, i, u, tf, tier, f, coneR, radialT, ang, lobes, lobeMod, rr, droop, y, col, size;
+    var needleN = Math.max(320, Math.round(1880 * q));
+    for (i = 0; i < needleN; i++) {
+      u = Math.pow(rng(), .78);
+      tf = u * 12;
+      tier = Math.min(11, Math.floor(tf));
+      f = tf - tier;
+      coneR = BR * 1.065 * Math.pow(1 - u * .96, 1.025);
+      var tierSwell = .70 + .47 * (1 - Math.pow(f, 1.35));
+      radialT = Math.pow(rng(), .40);
+      ang = rng() * TAU;
+      lobes = 5 + Math.floor((1 - u) * 7);
+      lobeMod = .83 + .21 * Math.cos(ang * lobes + tier * 1.55);
+      rr = coneR * tierSwell * radialT * lobeMod;
+      droop = Math.pow(radialT, 1.9) * tree.maxDroop * (1 - u * .55);
+      y = (1 - u) * HT + droop + (rng() - .5) * HT * .016;
+      col = weightedPick(rng, NEEDLE_COLS, NEEDLE_W);
+      if (radialT > .80 && rng() < .30) col = rng() < .42 ? 'ivory' : (rng() < .5 ? 'mint' : 'ice');
+      size = (radialT > .82 ? 9.2 + rng() * 6.6 : (rng() < .13 ? 9.0 + rng() * 5.8 : 6.0 + rng() * 5.6)) * k;
+      needles.push({
+        ang: ang, r: rr, y: Math.min(y, HT + tree.maxDroop),
+        size: size, col: col,
+        alpha: .49 + radialT * .31 + rng() * .16,
+        ph: rng() * TAU, spd: .75 + rng() * 2.7,
+        hero: rng() < .045
+      });
+    }
 
-    for (h = 0; h < 6; h++) {
-      var phase = h * TAU / 6 + ((h & 1) ? .11 : 0);
-      for (i = 0; i < per; i++) {
-        var cname = weightedPick(rng, GREEN_NAMES, GREEN_WEIGHTS);
-        helix.push({
-          s0: (i + rng() * .62) / per,
-          phase: phase + (rng() - .5) * .06,
-          speed: .021 + rng() * .014,
-          rJit: 1 + (rng() - .5) * .075,
-          size: 5.8 + rng() * 5.4,
-          alpha: .42 + rng() * .43,
-          tw: rng() * TAU,
-          twSpeed: .5 + rng() * 1.2,
-          color: SPR[cname],
-          glow: false
+    // Bright particles continue each tier as distinct boughs, so the silhouette
+    // reads as a lush pine rather than a smooth glowing cone.
+    var tipCopies = q > .74 ? 2 : 1;
+    for (var ti = 0; ti < 12; ti++) {
+      u = ti / 12 + .012;
+      tf = u * 12;
+      tier = Math.min(11, Math.floor(tf));
+      f = tf - tier;
+      coneR = BR * 1.065 * Math.pow(1 - u * .96, 1.025);
+      var tipSwell = .70 + .47 * (1 - Math.pow(f, 1.35));
+      lobes = 5 + Math.floor((1 - u) * 7);
+      for (var lj = 0; lj < lobes; lj++) {
+        for (var tk = 0; tk < tipCopies; tk++) {
+          var tipAng = (lj * TAU - tier * 1.55) / lobes + (tk - (tipCopies - 1) / 2) * .105 + (rng() - .5) * .055;
+          lobeMod = .83 + .21 * Math.cos(tipAng * lobes + tier * 1.55);
+          rr = coneR * tipSwell * lobeMod * (1.0 + (rng() - .5) * .035);
+          droop = tree.maxDroop * (1 - u * .55) * (.96 + rng() * .12);
+          y = (1 - u) * HT + droop + (rng() - .5) * HT * .008;
+          col = rng() < .34 ? 'ivory' : (rng() < .50 ? 'mint' : (rng() < .4 ? 'emerald' : 'aqua'));
+          needles.push({
+            ang: tipAng, r: rr, y: Math.min(y, HT + tree.maxDroop),
+            size: (9.5 + rng() * 6.5) * k, col: col,
+            alpha: .78 + rng() * .20,
+            ph: rng() * TAU, spd: 1.25 + rng() * 2.4,
+            hero: rng() < .055
+          });
+        }
+      }
+    }
+
+    var HAZE_COLS = ['teal', 'green', 'emerald', 'pine', 'sky', 'violet'];
+    var HAZE_W = [.28, .19, .11, .20, .13, .09];
+    var hazeN = Math.max(45, Math.round(135 * q));
+    for (i = 0; i < hazeN; i++) {
+      u = Math.pow(rng(), .72);
+      coneR = BR * 1.02 * Math.pow(1 - u * .92, 1.04);
+      radialT = Math.pow(rng(), .46);
+      ang = rng() * TAU;
+      rr = coneR * radialT * (.38 + .58 * rng());
+      y = (1 - u) * HT + (rng() - .5) * HT * .035;
+      col = weightedPick(rng, HAZE_COLS, HAZE_W);
+      size = (24 + Math.pow(rng(), 1.5) * 58) * k * (1 + .15 * (1 - u));
+      haze.push({
+        ang: ang, r: rr, y: y, size: size, col: col,
+        alpha: (.021 + rng() * .044) * (radialT < .5 ? 1.16 : 1),
+        ph: rng() * TAU, spd: .28 + rng() * .65
+      });
+    }
+
+    for (n = 0; n < RIBBONS.length; n++) {
+      var rb = RIBBONS[n];
+      var beadN = Math.max(10, Math.round(rb.beadCount * q));
+      for (i = 0; i < beadN; i++) {
+        beads.push({
+          ri: n, p0: rng(),
+          speed: rb.speed * (.84 + .36 * rng()),
+          size: (rb.beadSize[0] + rng() * (rb.beadSize[1] - rb.beadSize[0])) * k,
+          col: rb.beadCols[Math.floor(rng() * rb.beadCols.length)],
+          alpha: .54 + rng() * .40,
+          ph: rng() * TAU, spd: 1.0 + rng() * 2.4,
+          rj: 1 + (rng() - .5) * .032,
+          spark: rng() < .11
         });
       }
     }
 
-    var accents = Math.max(10, Math.round(25 * q));
-    for (i = 0; i < accents; i++) {
-      var acol;
-      var roll = rng();
-      if (roll < .52) acol = 'gold';
-      else if (roll < .76) acol = 'ivory';
-      else if (roll < .9) acol = 'mint';
-      else acol = 'aqua';
-      h = Math.floor(rng() * 6);
-      helix.push({
-        s0: (i + rng()) / accents,
-        phase: h * TAU / 6 + (rng() - .5) * .25,
-        speed: .018 + rng() * .011,
-        rJit: 1.015 + (rng() - .5) * .035,
-        size: 16 + rng() * 10,
-        alpha: .72 + rng() * .25,
-        tw: rng() * TAU,
-        twSpeed: .8 + rng() * 1.05,
-        color: SPR[acol],
-        glow: true
+    var GEM_COLS = ['gold', 'ivory', 'aqua', 'rose'];
+    var GEM_W = [.56, .23, .14, .07];
+    var gemN = Math.max(5, Math.round(19 * q));
+    for (i = 0; i < gemN; i++) {
+      u = Math.pow(rng(), .74);
+      tf = u * 12;
+      tier = Math.min(11, Math.floor(tf));
+      f = tf - tier;
+      coneR = BR * 1.065 * Math.pow(1 - u * .96, 1.025);
+      var sw = .70 + .47 * (1 - Math.pow(f, 1.35));
+      radialT = .82 + rng() * .18;
+      ang = rng() * TAU;
+      lobes = 5 + Math.floor((1 - u) * 7);
+      lobeMod = .83 + .21 * Math.cos(ang * lobes + tier * 1.55);
+      rr = coneR * sw * radialT * lobeMod * 1.005;
+      droop = Math.pow(radialT, 1.9) * tree.maxDroop * (1 - u * .55);
+      y = (1 - u) * HT + droop;
+      gems.push({
+        ang: ang, r: rr, y: Math.min(y, HT + tree.maxDroop),
+        size: (14 + Math.pow(rng(), 1.6) * 16) * k,
+        col: weightedPick(rng, GEM_COLS, GEM_W),
+        alpha: .68 + rng() * .25,
+        ph: rng() * TAU, spd: .75 + rng() * 1.55
       });
     }
 
-    var dustCount = Math.max(105, Math.round(350 * q));
-    for (i = 0; i < dustCount; i++) {
-      var s = 1 - Math.sqrt(1 - rng());
-      s = clamp(s, .02, .965);
-      var coneR = tree.baseR * Math.pow(1 - s, .86);
-      var rad = coneR * (.12 + .88 * Math.sqrt(rng()));
-      var ang = rng() * TAU;
-      var dc = weightedPick(rng, GREEN_NAMES, GREEN_WEIGHTS);
-      dustSpecks.push({
-        x: Math.cos(ang) * rad,
-        z: Math.sin(ang) * rad,
-        yy: 1 - s,
-        size: 4.4 + rng() * 5.2,
-        alpha: .25 + rng() * .47,
-        tw: rng() * TAU,
-        twSpeed: .45 + rng() * 1.3,
-        color: SPR[dc]
+    var dustN = Math.max(8, Math.round(32 * q));
+    for (i = 0; i < dustN; i++) {
+      starDust.push({
+        ang: rng() * TAU, r: (1.45 + rng() * 2.75) * tree.starR,
+        size: (3.4 + rng() * 4.6) * clamp(tree.starR / 20, .68, 1.08),
+        col: rng() < .56 ? 'gold' : (rng() < .55 ? 'ivory' : 'ice'),
+        alpha: .24 + rng() * .42, ph: rng() * TAU, spd: .6 + rng() * 1.7
       });
     }
 
-    var groundCount = Math.max(10, Math.round(24 * q));
-    for (i = 0; i < groundCount; i++) {
-      var ga = rng() * TAU;
-      var gr = tree.baseR * (.84 + rng() * .2);
-      var gc = rng();
-      var gname = gc < .42 ? 'gold' : (gc < .66 ? 'ivory' : (gc < .86 ? 'mint' : 'ice'));
-      groundSpecks.push({
-        x: Math.cos(ga) * gr,
-        z: Math.sin(ga) * gr,
-        lift: (rng() - .5) * 5,
-        size: 4 + rng() * 5,
-        alpha: .3 + rng() * .42,
-        tw: rng() * TAU,
-        twSpeed: .55 + rng() * 1.4,
-        color: SPR[gname]
+    var G_COLS = ['gold', 'mint', 'emerald', 'ivory', 'aqua', 'teal'];
+    var G_W = [.12, .19, .22, .10, .14, .23];
+    var gN = Math.max(48, Math.round(220 * q));
+    for (i = 0; i < gN; i++) {
+      rr = BR * (.38 + Math.pow(rng(), .72) * .92);
+      ang = Math.floor(rng() * 3) * (TAU / 3) + rr / BR * 1.22 + (rng() - .5) * 1.65;
+      ground.push({
+        ang: ang, r: rr, lift: (rng() - .5) * HT * .018,
+        size: (3.6 + rng() * 4.4) * k,
+        col: weightedPick(rng, G_COLS, G_W),
+        alpha: .18 + rng() * .36,
+        ph: rng() * TAU, spd: .65 + rng() * 2.1
       });
     }
   }
@@ -584,138 +773,295 @@
 
     var nameBottom = nameEl.offsetTop + nameEl.offsetHeight;
     var wishTop = wishEl.offsetTop;
-    var gapTop = clamp(H * .03, 16, 26);
+    var gapTop = clamp(H * .024, 13, 21);
     var gapBottom = clamp(H * .034, 20, 42);
     var topLimit = nameBottom + gapTop;
     var bottomLimit = wishTop - gapBottom;
-    if (bottomLimit - topLimit < H * .20) bottomLimit = topLimit + H * .20;
-    var avail = Math.max(90, bottomLimit - topLimit);
-    var starR = clamp(avail * .041, 8, 25);
-    var starY = topLimit + starR * 1.05;
-    var tipY = topLimit + starR * 2.08;
-    var baseY = bottomLimit;
-    var treeH = Math.max(70, baseY - tipY);
-    var baseR = Math.min(treeH * .30, W * .38);
-    if (baseR < 12) baseR = 12;
+    if (bottomLimit - topLimit < H * .16) bottomLimit = topLimit + H * .16;
+    var avail = Math.max(80, bottomLimit - topLimit);
+    var starR = clamp(avail * .036, 7.5, 20);
+    var starY = topLimit + starR * 2.2;
+    var tipY = topLimit + starR * 3.2;
+    var treeH = Math.max(68, (bottomLimit - tipY) / 1.048);
+    var baseR = Math.max(13, Math.min(treeH * .30, W * .33));
 
     tree.cx = W * .5;
-    tree.topLimit = topLimit;
-    tree.bottomLimit = bottomLimit;
     tree.starY = starY;
     tree.starR = starR;
     tree.tipY = tipY;
-    tree.baseY = baseY;
+    tree.baseY = bottomLimit;
     tree.treeH = treeH;
     tree.baseR = baseR;
-    tree.persp = baseR * 3.15;
+    tree.persp = baseR * 3.3;
+    tree.maxDroop = treeH * .048;
+    tree.scale = clamp(baseR / 140, .74, 1.18);
 
     rebuildScene();
   }
 
-  /* ---------- drawing ---------- */
+  /* ---------- drawing: backdrop, light and dust ---------- */
 
   function drawStars(t) {
-    ctx.fillStyle = 'rgb(205, 228, 255)';
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
-      var tw = .66 + .34 * Math.sin(t * s.twSpeed + s.tw);
+      var tw = .62 + .38 * Math.sin(t * s.spd + s.ph);
       var a = s.alpha * (REDUCED ? (.75 + .25 * tw) : tw);
+      var sz;
       ctx.globalAlpha = clamp(a, 0, 1);
-      if (s.glow) {
-        var gs = s.size * 4.6;
-        ctx.drawImage(SPR.ice.canvas, s.x - gs / 2, s.y - gs / 2, gs, gs);
+      if (s.big) {
+        sz = s.size * 5.0;
+        ctx.drawImage(sparkSprite, s.x - sz / 2, s.y - sz / 2, sz, sz);
       } else {
-        ctx.fillRect(s.x, s.y, s.size, s.size);
+        sz = s.size * 4.0;
+        ctx.drawImage(SPR[s.col].canvas, s.x - sz / 2, s.y - sz / 2, sz, sz);
       }
     }
+  }
+
+  function drawBokeh(t) {
+    for (var i = 0; i < bokeh.length; i++) {
+      var b = bokeh[i];
+      var x = b.x + Math.sin(t * b.rate + b.ph) * b.dx;
+      var a = b.alpha * (.72 + .28 * Math.sin(t * b.tw + b.tws));
+      ctx.globalAlpha = clamp(a, 0, 1);
+      ctx.drawImage(SPR[b.col].canvas, x - b.size / 2, b.y - b.size / 2, b.size, b.size);
+    }
+  }
+
+  function drawAuras(t, bright) {
+    var w = tree.baseR * 4.3, h = tree.treeH * 1.04;
+    ctx.globalAlpha = clamp(.085 * bright, 0, .18);
+    ctx.drawImage(SPR.teal.canvas, tree.cx - w / 2, tree.tipY + tree.treeH * .45 - h / 2, w, h);
+    var w2 = tree.baseR * 2.7, h2 = tree.treeH * .82;
+    ctx.globalAlpha = clamp(.052 * bright, 0, .12);
+    ctx.drawImage(SPR.green.canvas, tree.cx - w2 / 2, tree.tipY + tree.treeH * .56 - h2 / 2, w2, h2);
+    var sw = tree.starR * 26;
+    ctx.globalAlpha = clamp(.07 * bright, 0, .14);
+    ctx.drawImage(SPR.gold.canvas, tree.cx - sw / 2, tree.starY - sw / 2, sw, sw);
   }
 
   function drawGroundGlow(bright) {
     ctx.save();
-    ctx.translate(tree.cx, tree.baseY + tree.baseR * .07);
-    ctx.scale(1, .30);
-    var z = tree.baseR * 3.25;
-    ctx.globalAlpha = clamp(.27 * bright, 0, 1);
+    ctx.translate(tree.cx, tree.baseY + tree.baseR * .03);
+    ctx.scale(1, .27);
+    var z = tree.baseR * 3.55;
+    ctx.globalAlpha = clamp(.24 * bright, 0, 1);
     ctx.drawImage(SPR.teal.canvas, -z / 2, -z / 2, z, z);
-    var z2 = tree.baseR * 2.15;
-    ctx.globalAlpha = clamp(.12 * bright * (1 + .5 * state.treeBoost), 0, 1);
+    var z2 = tree.baseR * 2.6;
+    ctx.globalAlpha = clamp(.11 * bright, 0, 1);
     ctx.drawImage(SPR.gold.canvas, -z2 / 2, -z2 / 2, z2, z2);
     ctx.restore();
   }
 
-  function drawGroundSpecks(t, bright) {
-    for (var i = 0; i < groundSpecks.length; i++) {
-      var p = groundSpecks[i];
-      var sc = tree.persp / (tree.persp - p.z);
-      var sx = tree.cx + p.x * sc;
-      var sy = tree.tipY + tree.treeH + p.z * .16 * sc + p.lift;
-      var tw = .66 + .34 * Math.sin(t * p.twSpeed + p.tw);
-      var a = p.alpha * tw * bright * Math.min(1.15, .72 + .28 * sc);
-      var size = p.size * sc;
-      ctx.globalAlpha = clamp(a, 0, 1);
-      ctx.drawImage(p.color.canvas, sx - size / 2, sy - size / 2, size, size);
-    }
-  }
-
-  function drawDust(t, bright) {
-    for (var i = 0; i < dustSpecks.length; i++) {
-      var p = dustSpecks[i];
-      var sc = tree.persp / (tree.persp - p.z);
-      var sx = tree.cx + p.x * sc;
-      var sy = tree.tipY + p.yy * tree.treeH + p.z * .15 * sc;
-      var depth = .68 + .32 * clamp(p.z / tree.baseR + .5, 0, 1);
-      var tw = .65 + .35 * Math.sin(t * p.twSpeed + p.tw);
-      var a = p.alpha * tw * depth * bright;
-      var size = p.size * sc;
-      ctx.globalAlpha = clamp(a, 0, 1);
-      ctx.drawImage(p.color.canvas, sx - size / 2, sy - size / 2, size, size);
-    }
-  }
-
-  function drawHelix(t, bright) {
-    for (var i = 0; i < helix.length; i++) {
-      var p = helix[i];
-      var s = p.s0 + t * p.speed;
-      s = s - Math.floor(s);
-      var rad = tree.baseR * Math.pow(1 - s, .86) * p.rJit;
-      var ang = p.phase + s * TREE_TURNS * TAU;
-      var x = Math.cos(ang) * rad;
-      var z = Math.sin(ang) * rad;
-      var sc = tree.persp / (tree.persp - z);
+  function drawGround(t, bright) {
+    var yaw = state.yaw * .55;
+    var p = tree.persp;
+    for (var i = 0; i < ground.length; i++) {
+      var g = ground[i];
+      var a = g.ang + yaw;
+      var x = Math.cos(a) * g.r;
+      var z = Math.sin(a) * g.r;
+      var sc = p / (p - z);
       var sx = tree.cx + x * sc;
-      var sy = tree.tipY + (1 - s) * tree.treeH + z * .15 * sc;
-      var edge = 1;
-      if (s < .035) edge = s / .035;
-      if (s > .95) edge = Math.min(edge, (1 - s) / .05);
-      if (edge <= 0) continue;
-      var depth = .68 + .32 * clamp(z / tree.baseR + .5, 0, 1);
-      var tw = .74 + .26 * Math.sin(t * p.twSpeed + p.tw);
-      var a = p.alpha * tw * depth * bright * edge;
-      var size = p.size * sc;
-      if (p.glow) {
-        a *= 1 + .22 * Math.sin(t * 1.65 + p.tw);
-        size *= 1 + .06 * Math.sin(t * 2.05 + p.tw);
+      var sy = tree.baseY + z * .125 * sc + g.lift;
+      var tw = .62 + .38 * Math.sin(t * g.spd + g.ph);
+      var depth = .7 + .3 * clamp(z / tree.baseR + .5, 0, 1);
+      var size = g.size * sc * (.85 + .2 * tw);
+      ctx.globalAlpha = clamp(g.alpha * tw * depth * bright, 0, 1);
+      ctx.drawImage(SPR[g.col].canvas, sx - size / 2, sy - size / 2, size, size);
+    }
+  }
+
+  function drawHaze(t, bright) {
+    var p = tree.persp, yaw = state.yaw * .82;
+    for (var i = 0; i < haze.length; i++) {
+      var h = haze[i];
+      var a = h.ang + yaw;
+      var x = Math.cos(a) * h.r;
+      var z = Math.sin(a) * h.r;
+      var sc = p / (p - z);
+      var sx = tree.cx + x * sc;
+      var sy = tree.tipY + h.y + z * .07 * sc;
+      var tw = .8 + .2 * Math.sin(t * h.spd + h.ph);
+      var size = h.size * sc * (1 + .025 * Math.sin(t * h.spd * .7 + h.ph));
+      ctx.globalAlpha = clamp(h.alpha * tw * bright * sc, 0, 1);
+      ctx.drawImage(SPR[h.col].canvas, sx - size / 2, sy - size / 2, size, size);
+    }
+  }
+
+  function drawNeedles(t, bright) {
+    var p = tree.persp, yaw = state.yaw;
+    var BR = tree.baseR;
+    for (var i = 0; i < needles.length; i++) {
+      var n = needles[i];
+      var a = n.ang + yaw;
+      var x = Math.cos(a) * n.r;
+      var z = Math.sin(a) * n.r;
+      var sc = p / (p - z);
+      var sx = tree.cx + x * sc;
+      var sy = tree.tipY + n.y + z * .075 * sc;
+      if (sx < -23 || sx > state.W + 23 || sy < tree.tipY - 24) continue;
+      var depth = .58 + .42 * clamp(z / BR * .5 + .5, 0, 1);
+      var tw = .68 + .32 * Math.sin(t * n.spd + n.ph);
+      var size = n.size * sc * (.91 + .12 * tw) * (1 + .12 * state.treeBoost);
+      var al = Math.min(1, n.alpha * tw * depth * bright * 1.08);
+      if (n.hero) al *= 1.15;
+      if (al <= .008) continue;
+      ctx.globalAlpha = clamp(al, 0, 1);
+      ctx.drawImage(SPR[n.col].canvas, sx - size / 2, sy - size / 2, size, size);
+      if (n.hero && tw > .72) {
+        var fs = size * 2.45;
+        ctx.globalAlpha = clamp((tw - .72) * 1.8 * al, 0, 1);
+        ctx.drawImage(sparkSprite, sx - fs / 2, sy - fs / 2, fs, fs);
       }
-      if (a <= .008) continue;
-      ctx.globalAlpha = clamp(a, 0, 1);
-      ctx.drawImage(p.color.canvas, sx - size / 2, sy - size / 2, size, size);
+    }
+  }
+
+  function drawRibbons(t, bright) {
+    var yaw = state.yaw, k = tree.scale, p = tree.persp;
+    var BR = tree.baseR, HT = tree.treeH;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (var r = 0; r < RIBBONS.length; r++) {
+      var R = RIBBONS[r];
+      var N = Math.max(52, Math.round(86 * state.quality));
+      ctx.beginPath();
+      for (var i = 0; i <= N; i++) {
+        var pr = i / N;
+        var rad = BR * Math.pow(1 - pr, .94) * R.radius;
+        var ang = R.phase + pr * R.turns * TAU + yaw;
+        var z = Math.sin(ang) * rad;
+        var sc = p / (p - z);
+        var x = tree.cx + Math.cos(ang) * rad * sc;
+        var y = tree.tipY + (1 - pr) * HT + z * .075 * sc;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(' + SPR[R.glowColor].rgb + ',' + R.glowAlpha + ')';
+      ctx.lineWidth = R.glowWidth * k * (1 + .11 * state.treeBoost);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(' + R.coreRgb + ',' + clamp(R.coreAlpha * bright, 0, 1) + ')';
+      ctx.lineWidth = R.coreWidth * k * (1 + .10 * state.treeBoost);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawBeads(t, bright) {
+    var yaw = state.yaw, p = tree.persp;
+    var BR = tree.baseR, HT = tree.treeH;
+    for (var i = 0; i < beads.length; i++) {
+      var b = beads[i];
+      var R = RIBBONS[b.ri];
+      var pr = b.p0 + t * b.speed;
+      pr -= Math.floor(pr);
+      var rad = BR * Math.pow(1 - pr, .94) * R.radius * b.rj;
+      var ang = R.phase + pr * R.turns * TAU + yaw;
+      var z = Math.sin(ang) * rad;
+      var sc = p / (p - z);
+      var sx = tree.cx + Math.cos(ang) * rad * sc;
+      var sy = tree.tipY + (1 - pr) * HT + z * .075 * sc;
+      var edge = Math.min(1, pr / .025, (1 - pr) / .025);
+      if (edge <= 0) continue;
+      var depth = .56 + .44 * clamp(z / BR * .5 + .5, 0, 1);
+      var tw = .69 + .31 * Math.sin(t * b.spd + b.ph);
+      var size = b.size * sc * (.9 + .16 * tw);
+      var al = b.alpha * tw * depth * bright * edge;
+      if (al <= .008) continue;
+      ctx.globalAlpha = clamp(al, 0, 1);
+      ctx.drawImage(SPR[b.col].canvas, sx - size / 2, sy - size / 2, size, size);
+      if (b.spark && tw > .79) {
+        var fs = size * 2.4;
+        ctx.globalAlpha = clamp((tw - .79) * 2.2 * al, 0, 1);
+        ctx.drawImage(sparkSprite, sx - fs / 2, sy - fs / 2, fs, fs);
+      }
+    }
+  }
+
+  function drawPulse(t, bright) {
+    if (!state.pulseActive) return;
+    var u = state.pulseAge / 1.9;
+    if (u > 1.08) return;
+    var pr0 = clamp(.015 + u * .975, 0, 1);
+    var fade = Math.sin(clamp(u, 0, 1) * Math.PI);
+    fade = .25 + .75 * fade;
+    var R = RIBBONS[0], p = tree.persp;
+    var k = tree.scale;
+    for (var j = 0; j < 7; j++) {
+      var pr = pr0 - j * .009;
+      if (pr < .001) continue;
+      var rad = tree.baseR * Math.pow(1 - pr, .94) * R.radius * 1.012;
+      var ang = R.phase + pr * R.turns * TAU + state.yaw;
+      var z = Math.sin(ang) * rad;
+      var sc = p / (p - z);
+      var sx = tree.cx + Math.cos(ang) * rad * sc;
+      var sy = tree.tipY + (1 - pr) * tree.treeH + z * .075 * sc;
+      var sz = (j === 0 ? 27 : 17 - j * 1.8) * k * sc * (j === 0 ? (.78 + .22 * sin2(t * 1.5)) : 1);
+      var col = j === 0 ? 'ivory' : (j % 2 ? 'gold' : 'mint');
+      ctx.globalAlpha = clamp(fade * (j === 0 ? .9 : .54 - j * .045), 0, 1);
+      ctx.drawImage(SPR[col].canvas, sx - sz / 2, sy - sz / 2, sz, sz);
+      if (j === 0) {
+        var fs = sz * 2.35;
+        ctx.globalAlpha = clamp(fade * .94, 0, 1);
+        ctx.drawImage(sparkSprite, sx - fs / 2, sy - fs / 2, fs, fs);
+      }
+    }
+  }
+
+  function sin2(v) { return Math.sin(v) * Math.sin(v); }
+
+  function drawGems(t, bright) {
+    var yaw = state.yaw, p = tree.persp, BR = tree.baseR;
+    for (var i = 0; i < gems.length; i++) {
+      var g = gems[i];
+      var a = g.ang + yaw;
+      var x = Math.cos(a) * g.r;
+      var z = Math.sin(a) * g.r;
+      var sc = p / (p - z);
+      var sx = tree.cx + x * sc;
+      var sy = tree.tipY + g.y + z * .075 * sc;
+      var tw = clamp(.5 + .5 * Math.sin(t * g.spd + g.ph), 0, 1);
+      var depth = .64 + .36 * clamp(z / BR * .5 + .5, 0, 1);
+      var size = g.size * sc * (.93 + .14 * tw) * (1 + .12 * state.treeBoost);
+      var al = g.alpha * (.58 + .42 * tw) * depth * bright;
+      ctx.globalAlpha = clamp(al, 0, 1);
+      ctx.drawImage(SPR[g.col].canvas, sx - size / 2, sy - size / 2, size, size);
+      var sa = clamp(al * (.24 + .55 * Math.pow(tw, 2.2)), 0, 1);
+      var fs = size * 1.72;
+      ctx.globalAlpha = sa;
+      ctx.drawImage(sparkSprite, sx - fs / 2, sy - fs / 2, fs, fs);
+    }
+  }
+
+  function drawStarDust(t, bright) {
+    for (var i = 0; i < starDust.length; i++) {
+      var d = starDust[i];
+      var a = d.ang + t * .03;
+      var x = tree.cx + Math.cos(a) * d.r;
+      var y = tree.starY + Math.sin(a) * d.r * .48;
+      var tw = .55 + .45 * Math.sin(t * d.spd + d.ph);
+      var size = d.size * (.85 + .2 * tw);
+      ctx.globalAlpha = clamp(d.alpha * tw * bright, 0, 1);
+      ctx.drawImage(SPR[d.col].canvas, x - size / 2, y - size / 2, size, size);
     }
   }
 
   function drawStar(t) {
-    var prog = clamp((state.treePower - .68) / .32, 0, 1);
-    var aura = tree.starR * (8.1 + 2.8 * state.treeBoost + 1.2 * prog);
-    ctx.globalAlpha = clamp(.25 + .22 * prog + .36 * state.treeBoost, 0, 1);
+    var prog = clamp((state.treePower - .78) / .22, 0, 1);
+    var aura = tree.starR * (8.6 + 3.3 * state.treeBoost + 1.0 * prog);
+    ctx.globalAlpha = clamp(.22 + .22 * prog + .36 * state.treeBoost, 0, 1);
     ctx.drawImage(SPR.gold.canvas, tree.cx - aura / 2, tree.starY - aura / 2, aura, aura);
-
-    var size = tree.starR * 7.1 * (.935 + .105 * prog + .045 * Math.sin(t * 1.35) + .26 * state.treeBoost);
+    var size = tree.starR * 7.1 * (.94 + .085 * prog + .04 * Math.sin(t * 1.45) + .27 * state.treeBoost);
     ctx.save();
     ctx.translate(tree.cx, tree.starY);
-    ctx.rotate(.05 * Math.sin(t * .32) + .06 * state.treeBoost);
-    ctx.globalAlpha = clamp(.8 + .14 * prog + .06 * state.treeBoost, 0, 1);
+    ctx.rotate(.06 * Math.sin(t * .34) + .07 * state.treeBoost);
+    ctx.globalAlpha = clamp(.84 + .12 * prog + .08 * state.treeBoost, 0, 1);
     ctx.drawImage(starSprite, -size / 2, -size / 2, size, size);
     ctx.restore();
   }
+
+  /* ---------- fireworks: multi-layer bursts with trails, shock ring and glitter ---------- */
 
   function spawnFirework(x, y, number) {
     if (bursts.length >= 5) bursts.shift();
@@ -723,18 +1069,15 @@
     var q = state.quality;
     var u = Math.min(state.W, state.H);
     var fw = {
-      x: x, y: y, age: 0, life: 2.4,
-      pal: pal,
-      ringMax: u * (.15 + Math.random() * .07),
-      ringLife: .58,
-      flashLife: .42,
+      x: x, y: y, age: 0, life: 3.1, pal: pal,
+      ringMax: u * (.155 + Math.random() * .07),
+      ringLife: .74, flashLife: .42,
       parts: []
     };
 
     function addPart(ang, speed, o) {
       fw.parts.push({
-        vx: Math.cos(ang) * speed,
-        vy: Math.sin(ang) * speed,
+        vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
         age: 0, life: o.life,
         drag: o.drag, gravity: o.gravity,
         size: o.size, alpha: o.alpha, trail: o.trail,
@@ -742,57 +1085,61 @@
       });
     }
 
-    var i, n, ang, sp, life;
-    n = Math.max(26, Math.round(62 * q));
+    var i, n, ang, sp, life, col;
+    n = Math.max(32, Math.round(88 * q));
     for (i = 0; i < n; i++) {
       ang = Math.random() * TAU;
-      var ro = Math.random();
-      var oc = ro < .56 ? pal.cols[0] : (ro < .82 ? pal.cols[1] : pal.cols[2]);
-      sp = u * (.38 + Math.pow(Math.random(), .7) * .42);
-      life = 1.02 + Math.random() * .55;
+      sp = u * (.38 + Math.pow(Math.random(), .68) * .44);
+      life = 1.34 + Math.random() * .70;
+      col = pal.cols[Math.random() < .56 ? 0 : (Math.random() < .64 ? 1 : 2)];
       addPart(ang, sp, {
-        life: life, drag: 2.0 + Math.random() * .55,
-        gravity: u * (.20 + Math.random() * .13),
-        size: 8 + Math.random() * 8, alpha: .58 + Math.random() * .35,
-        trail: .025 + Math.random() * .022, col: oc
+        life: life, drag: 1.55 + Math.random() * .48,
+        gravity: u * (.15 + Math.random() * .10),
+        size: 9.6 + Math.random() * 9.5, alpha: .62 + Math.random() * .34,
+        trail: .025 + Math.random() * .022, col: col
       });
     }
 
-    n = Math.max(8, Math.round(20 * q));
+    n = Math.max(12, Math.round(30 * q));
     for (i = 0; i < n; i++) {
-      ang = i / n * TAU + Math.random() * .075;
-      sp = u * (.51 + Math.random() * .10);
+      ang = i / n * TAU + (Math.random() - .5) * .08;
+      sp = u * (.49 + Math.random() * .095);
+      life = 1.08 + Math.random() * .42;
       addPart(ang, sp, {
-        life: .98 + Math.random() * .24, drag: 2.22 + Math.random() * .25,
-        gravity: u * (.18 + Math.random() * .05),
-        size: 10 + Math.random() * 6.5, alpha: .82 + Math.random() * .16,
-        trail: .026 + Math.random() * .014, col: Math.random() < .78 ? pal.cols[1] : pal.cols[2]
+        life: life, drag: 1.84 + Math.random() * .30,
+        gravity: u * (.15 + Math.random() * .06),
+        size: 10.5 + Math.random() * 8, alpha: .84 + Math.random() * .16,
+        trail: .025 + Math.random() * .015,
+        col: pal.cols[Math.random() < .62 ? 1 : (Math.random() < .6 ? 2 : 0)]
       });
     }
 
-    n = Math.max(7, Math.round(14 * q));
+    n = Math.max(10, Math.round(26 * q));
     for (i = 0; i < n; i++) {
       ang = Math.random() * TAU;
-      sp = u * (.14 + Math.random() * .30);
+      sp = u * (.16 + Math.random() * .34);
+      life = .68 + Math.random() * .48;
+      col = Math.random() < .52 ? pal.cols[2] : (Math.random() < .56 ? pal.cols[3] : pal.cols[0]);
       addPart(ang, sp, {
-        life: .52 + Math.random() * .42, drag: 2.65 + Math.random() * .35,
-        gravity: u * (.12 + Math.random() * .10),
-        size: 11 + Math.random() * 9, alpha: .86 + Math.random() * .12,
-        trail: .020 + Math.random() * .014,
-        col: Math.random() < .55 ? pal.cols[2] : (Math.random() < .5 ? pal.cols[0] : pal.cols[1])
+        life: life, drag: 2.22 + Math.random() * .42,
+        gravity: u * (.11 + Math.random() * .08),
+        size: 11 + Math.random() * 11, alpha: .84 + Math.random() * .16,
+        trail: .020 + Math.random() * .015, col: col
       });
     }
 
-    n = Math.max(7, Math.round(14 * q));
+    n = Math.max(10, Math.round(24 * q));
     for (i = 0; i < n; i++) {
       ang = Math.random() * TAU;
-      sp = u * (.26 + Math.random() * .53);
+      sp = u * (.24 + Math.random() * .32);
+      life = 1.55 + Math.random() * .84;
+      col = Math.random() < .56 ? pal.cols[pal.cols.length - 1] : (Math.random() < .5 ? pal.cols[3] : 'ivory');
       addPart(ang, sp, {
-        life: 1.4 + Math.random() * .62, drag: 1.35 + Math.random() * .5,
-        gravity: u * (.35 + Math.random() * .16),
-        size: 4.5 + Math.random() * 4.5, alpha: .5 + Math.random() * .34,
-        trail: .014 + Math.random() * .012, flicker: 22 + Math.random() * 22,
-        col: Math.random() < .57 ? pal.gold : pal.ivory
+        life: life, drag: 1.00 + Math.random() * .36,
+        gravity: u * (.30 + Math.random() * .16),
+        size: 5.2 + Math.random() * 5.0, alpha: .48 + Math.random() * .35,
+        trail: .014 + Math.random() * .013,
+        flicker: 22 + Math.random() * 22, col: col
       });
     }
 
@@ -807,19 +1154,24 @@
 
       if (fw.age < fw.flashLife) {
         var fu = fw.age / fw.flashLife;
-        var fsize = fw.ringMax * 2.15 * (.30 + .70 * (1 - Math.exp(-fw.age * 15)));
-        ctx.globalAlpha = clamp(Math.pow(1 - fu, 2) * .76, 0, 1);
-        ctx.drawImage(SPR.ivory.canvas, fw.x - fsize / 2, fw.y - fsize / 2, fsize, fsize);
+        var fsz = fw.ringMax * 2.05 * (.25 + .75 * (1 - Math.exp(-fw.age * 17)));
+        ctx.globalAlpha = clamp(Math.pow(1 - fu, 2.1) * .62, 0, 1);
+        ctx.drawImage(SPR.ivory.canvas, fw.x - fsz / 2, fw.y - fsz / 2, fsz, fsz);
+        var spar = fw.ringMax * 1.62 * (.26 + .74 * (1 - Math.exp(-fw.age * 19)));
+        ctx.globalAlpha = clamp(Math.pow(1 - fu, 2.2) * .95, 0, 1);
+        ctx.drawImage(sparkSprite, fw.x - spar / 2, fw.y - spar / 2, spar, spar);
       }
       if (fw.age < fw.ringLife) {
         var ru = fw.age / fw.ringLife;
         var rr = fw.ringMax * (.12 + .88 * Math.pow(ru, .58));
-        ctx.globalAlpha = clamp((1 - ru) * .47, 0, 1);
-        ctx.strokeStyle = pal.cols[0].css;
-        ctx.lineWidth = Math.max(.55, 1.65 * (1 - ru));
-        ctx.beginPath();
-        ctx.arc(fw.x, fw.y, rr, 0, TAU);
-        ctx.stroke();
+        ctx.globalAlpha = clamp(Math.pow(1 - ru, 1.65) * .58, 0, 1);
+        ctx.drawImage(ringSprite, fw.x - rr, fw.y - rr, rr * 2, rr * 2);
+        if (fw.age > .075) {
+          var r2u = clamp((fw.age - .075) / (fw.ringLife * .88), 0, 1);
+          var rr2 = fw.ringMax * 1.22 * (.10 + .90 * Math.pow(r2u, .60));
+          ctx.globalAlpha = clamp(Math.pow(1 - r2u, 2.0) * .28, 0, 1);
+          ctx.drawImage(ringSprite, fw.x - rr2, fw.y - rr2, rr2 * 2, rr2 * 2);
+        }
       }
 
       for (var i = 0; i < fw.parts.length; i++) {
@@ -831,25 +1183,26 @@
         var travel = (1 - decay) / p.drag;
         var px = fw.x + p.vx * travel;
         var py = fw.y + p.vy * travel + .5 * p.gravity * p.age * p.age;
-        if (px < -41 || px > state.W + 41 || py < -41 || py > state.H + 41) continue;
+        if (px < -42 || px > state.W + 42 || py < -42 || py > state.H + 42) continue;
         var vx = p.vx * decay;
         var vy = p.vy * decay + p.gravity * p.age;
         var rise = u < .05 ? u / .05 : 1;
-        var a = p.alpha * rise * Math.pow(1 - u, 1.45);
+        var a = p.alpha * rise * Math.pow(1 - u, 1.18);
         if (p.flicker) a *= .38 + .62 * Math.max(0, Math.sin(p.age * p.flicker + p.phase));
-        if (a <= .008) continue;
+        if (a <= .007) continue;
+        var c = SPR[p.col];
 
-        ctx.globalAlpha = clamp(a * .5, 0, 1);
-        ctx.strokeStyle = p.col.css;
-        ctx.lineWidth = Math.max(.55, p.size * .085 * (1 - .45 * u));
+        ctx.globalAlpha = clamp(a * .56, 0, 1);
+        ctx.strokeStyle = c.css;
+        ctx.lineWidth = Math.max(.55, p.size * .078 * (1 - .42 * u));
         ctx.beginPath();
         ctx.moveTo(px - vx * p.trail, py - vy * p.trail + .5 * p.gravity * p.trail * p.trail);
         ctx.lineTo(px, py);
         ctx.stroke();
 
-        var sz = p.size * (1 - .16 * u);
+        var sz = p.size * (1 - .12 * u);
         ctx.globalAlpha = clamp(a, 0, 1);
-        ctx.drawImage(p.col.canvas, px - sz / 2, py - sz / 2, sz, sz);
+        ctx.drawImage(c.canvas, px - sz / 2, py - sz / 2, sz, sz);
       }
 
       if (fw.age > fw.life) bursts.splice(b, 1);
@@ -866,7 +1219,7 @@
       }
       var x = p.x + Math.sin(t * p.sway + p.phase) * p.amp;
       var a = p.alpha * (.72 + .28 * Math.sin(t * 1.15 + p.phase));
-      var size = p.r * 7.5;
+      var size = p.r * 7.2;
       ctx.globalAlpha = clamp(a, 0, 1);
       ctx.drawImage(p.color.canvas, x - size / 2, p.y - size / 2, size, size);
     }
@@ -874,14 +1227,21 @@
 
   function render(t, dt) {
     ctx.clearRect(0, 0, state.W, state.H);
-    if (!stars.length && !helix.length) return;
+    if (!stars.length && !needles.length) return;
     ctx.globalCompositeOperation = 'lighter';
     var bright = state.treePower * (1 + .62 * state.treeBoost);
     drawStars(t);
+    drawBokeh(t);
+    drawAuras(t, bright);
     drawGroundGlow(bright);
-    drawGroundSpecks(t, bright);
-    drawDust(t, bright);
-    drawHelix(t, bright);
+    drawGround(t, bright);
+    drawHaze(t, bright);
+    drawNeedles(t, bright);
+    drawRibbons(t, bright);
+    drawBeads(t, bright);
+    drawPulse(t, bright);
+    drawGems(t, bright);
+    drawStarDust(t, bright);
     drawStar(t);
     drawFireworks(t, dt);
     drawSnow(t, dt);
@@ -889,7 +1249,7 @@
     ctx.globalCompositeOperation = 'source-over';
   }
 
-  /* ---------- Web Audio: Jingle Bells music box + synthesized fireworks ---------- */
+    /* ---------- Web Audio: Jingle Bells music box + synthesized fireworks ---------- */
 
   var BPM = 112;
   var BEAT = 60 / BPM;
@@ -1213,6 +1573,8 @@
     soundBtn.title = label;
   }
 
+
+
   /* ---------- interaction ---------- */
 
   function revealName() {
@@ -1230,10 +1592,12 @@
   function startExperience() {
     if (state.started) return;
     state.started = true;
-    state.treeBoost = Math.max(state.treeBoost, .5);
+    state.treeBoost = Math.max(state.treeBoost, 1);
+    state.pulseActive = true;
+    state.pulseAge = 0;
     document.documentElement.dataset.started = 'true';
     entryEl.classList.add('is-gone');
-    window.setTimeout(function () { entryEl.hidden = true; }, 900);
+    window.setTimeout(function () { entryEl.hidden = true; }, 1000);
     state.soundOn = true;
     var ok = beginAudio();
     state.soundOn = !!ok;
@@ -1265,30 +1629,49 @@
     }
   }
 
+  var gesture = null;
+
+  function beginGesture(id, x, y) {
+    gesture = { id: id, x: x, y: y, lastX: x, lastY: y, t: performance.now(), moved: false };
+  }
+
+  function moveGesture(x, y) {
+    if (!gesture) return;
+    var dx = x - gesture.lastX;
+    var tx = x - gesture.x, ty = y - gesture.y;
+    if (!gesture.moved && tx * tx + ty * ty > GESTURE_MAX_DIST * GESTURE_MAX_DIST) gesture.moved = true;
+    if (gesture.moved) {
+      state.yaw += dx * .011;
+      app.dataset.yaw = state.yaw.toFixed(3);
+    }
+    gesture.lastX = x;
+    gesture.lastY = y;
+  }
+
+  function endGesture(x, y, now) {
+    if (!gesture) return;
+    var g = gesture;
+    var dx = x - g.x, dy = y - g.y;
+    var moved = g.moved || (dx * dx + dy * dy > GESTURE_MAX_DIST * GESTURE_MAX_DIST);
+    gesture = null;
+    if (!moved && now - g.t <= GESTURE_MAX_MS) handleTap(g.x, g.y);
+  }
+
   function bindPointerInput() {
-    var gesture = null;
     playfield.addEventListener('pointerdown', function (e) {
       if (gesture) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.pointerType !== 'mouse' && e.isPrimary === false) return;
-      gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: false };
+      beginGesture(e.pointerId, e.clientX, e.clientY);
       try { playfield.setPointerCapture(e.pointerId); } catch (err) {}
     });
     playfield.addEventListener('pointermove', function (e) {
       if (!gesture || e.pointerId !== gesture.id) return;
-      var dx = e.clientX - gesture.x, dy = e.clientY - gesture.y;
-      if (dx * dx + dy * dy > GESTURE_MAX_DIST * GESTURE_MAX_DIST) gesture.moved = true;
+      moveGesture(e.clientX, e.clientY);
     });
     playfield.addEventListener('pointerup', function (e) {
       if (!gesture || e.pointerId !== gesture.id) return;
-      var cur = gesture;
-      gesture = null;
-      var dx = e.clientX - cur.x, dy = e.clientY - cur.y;
-      var elapsed = performance.now() - cur.t;
-      if (!cur.moved && elapsed <= GESTURE_MAX_MS &&
-          dx * dx + dy * dy <= GESTURE_MAX_DIST * GESTURE_MAX_DIST) {
-        handleTap(cur.x, cur.y);
-      }
+      endGesture(e.clientX, e.clientY, performance.now());
     });
     playfield.addEventListener('pointercancel', function (e) {
       if (gesture && e.pointerId === gesture.id) gesture = null;
@@ -1298,8 +1681,7 @@
     });
   }
 
-  function bindLegacyTouchInput() {
-    var gesture = null;
+  function bindLegacyInput() {
     var lastTouchTime = -1e9;
     function findTouch(list, id) {
       for (var i = 0; i < list.length; i++) if (list[i].identifier === id) return list[i];
@@ -1308,57 +1690,41 @@
     playfield.addEventListener('touchstart', function (e) {
       if (gesture || e.changedTouches.length !== 1) return;
       var t = e.changedTouches[0];
-      gesture = { id: t.identifier, x: t.clientX, y: t.clientY, t: performance.now(), moved: false };
+      beginGesture(t.identifier, t.clientX, t.clientY);
       e.preventDefault();
     }, { passive: false });
     playfield.addEventListener('touchmove', function (e) {
       if (!gesture) return;
       var t = findTouch(e.changedTouches, gesture.id);
       if (!t) return;
-      var dx = t.clientX - gesture.x, dy = t.clientY - gesture.y;
-      if (dx * dx + dy * dy > GESTURE_MAX_DIST * GESTURE_MAX_DIST) gesture.moved = true;
+      moveGesture(t.clientX, t.clientY);
       e.preventDefault();
     }, { passive: false });
     playfield.addEventListener('touchend', function (e) {
       if (!gesture) return;
       var t = findTouch(e.changedTouches, gesture.id);
       if (!t) return;
-      var cur = gesture;
-      gesture = null;
       lastTouchTime = performance.now();
       e.preventDefault();
-      var dx = t.clientX - cur.x, dy = t.clientY - cur.y;
-      if (!cur.moved && lastTouchTime - cur.t <= GESTURE_MAX_MS &&
-          dx * dx + dy * dy <= GESTURE_MAX_DIST * GESTURE_MAX_DIST) {
-        handleTap(cur.x, cur.y);
-      }
+      endGesture(t.clientX, t.clientY, lastTouchTime);
     }, { passive: false });
     playfield.addEventListener('touchcancel', function () { gesture = null; }, { passive: true });
 
-    var mouseGesture = null;
     playfield.addEventListener('mousedown', function (e) {
-      if (e.button !== 0 || performance.now() - lastTouchTime < 800) return;
-      mouseGesture = { x: e.clientX, y: e.clientY, t: performance.now(), moved: false };
+      if (e.button !== 0 || gesture || performance.now() - lastTouchTime < 800) return;
+      beginGesture('mouse', e.clientX, e.clientY);
     });
-    playfield.addEventListener('mousemove', function (e) {
-      if (!mouseGesture) return;
-      var dx = e.clientX - mouseGesture.x, dy = e.clientY - mouseGesture.y;
-      if (dx * dx + dy * dy > GESTURE_MAX_DIST * GESTURE_MAX_DIST) mouseGesture.moved = true;
+    window.addEventListener('mousemove', function (e) {
+      if (gesture && gesture.id === 'mouse') moveGesture(e.clientX, e.clientY);
     });
-    playfield.addEventListener('mouseup', function (e) {
-      if (!mouseGesture) return;
-      var cur = mouseGesture;
-      mouseGesture = null;
-      var dx = e.clientX - cur.x, dy = e.clientY - cur.y;
-      if (!cur.moved && performance.now() - cur.t <= GESTURE_MAX_MS &&
-          dx * dx + dy * dy <= GESTURE_MAX_DIST * GESTURE_MAX_DIST) handleTap(cur.x, cur.y);
+    window.addEventListener('mouseup', function (e) {
+      if (gesture && gesture.id === 'mouse') endGesture(e.clientX, e.clientY, performance.now());
     });
-    window.addEventListener('mouseup', function () { mouseGesture = null; });
   }
 
   function bindInput() {
     if (window.PointerEvent) bindPointerInput();
-    else bindLegacyTouchInput();
+    else bindLegacyInput();
 
     soundBtn.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1388,6 +1754,7 @@
         handleTap(state.W / 2, state.H / 2);
       }
     });
+    window.addEventListener('blur', function () { gesture = null; });
     app.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
     document.addEventListener('visibilitychange', function () {
@@ -1401,7 +1768,7 @@
     });
   }
 
-  /* ---------- resize + adaptive quality + animation loop ---------- */
+  /* ---------- resize, adaptive quality, animation loop ---------- */
 
   var resizeQueued = false;
   var lastFrame = 0;
@@ -1449,9 +1816,14 @@
     if (!(rawDt > 0) || rawDt > .25) rawDt = 0;
     var dt = Math.min(.05, rawDt);
     state.time += dt;
-    var target = state.started ? 1 : .68;
-    state.treePower += (target - state.treePower) * (1 - Math.exp(-dt * 3.8));
-    state.treeBoost *= Math.exp(-dt / .36);
+    if (!REDUCED) state.yaw += dt * .11;
+    if (state.pulseActive) {
+      state.pulseAge += dt;
+      if (state.pulseAge > 1.9) state.pulseActive = false;
+    }
+    var target = state.started ? 1 : .78;
+    state.treePower += (target - state.treePower) * (1 - Math.exp(-dt * 3.2));
+    state.treeBoost *= Math.exp(-dt / .46);
     if (state.treeBoost < .001) state.treeBoost = 0;
     render(state.time, dt);
     if (rawDt > 0) updateAdaptive(rawDt, ts);
@@ -1463,6 +1835,7 @@
   bindInput();
   updateSoundUI();
   document.documentElement.dataset.started = 'false';
+  app.dataset.yaw = '0';
   lastFrame = performance.now();
   adaptWarmupUntil = lastFrame + 3500;
   render(0, 0);
@@ -1476,6 +1849,7 @@
     window.visualViewport.addEventListener('resize', requestResize, { passive: true });
   }
 })();
+
 </script>
 </body>
 </html>
