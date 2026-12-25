@@ -233,7 +233,7 @@ body:has(#letter[open]) :is(#sound-toggle,#noel-hand) {visibility:hidden}
       linear-gradient(to bottom, rgba(5, 4, 10, .72) 0%, rgba(5, 4, 10, .34) 15%, rgba(5, 4, 10, 0) 31%, rgba(5, 4, 10, 0) 56%, rgba(5, 4, 10, .48) 69%, rgba(5, 4, 10, .90) 100%);
   }
   html[data-stage="tree"] .final-wall,
-  html[data-stage="bloom"] .final-wall { opacity: 1; }
+  html[data-stage="galaxy"] .final-wall { opacity: 1; }
 
   /* The editorial copy sits on the right like a letter's closing page. */
   .wish-panel {
@@ -297,7 +297,7 @@ body:has(#letter[open]) :is(#sound-toggle,#noel-hand) {visibility:hidden}
     white-space: nowrap; pointer-events: none;
   }
   html[data-stage="tree"] .tree-hint,
-  html[data-stage="bloom"] .tree-hint { opacity: .82; }
+  html[data-stage="galaxy"] .tree-hint { opacity: .82; }
 
   .gift-hint {
     position: fixed; left: 50%; top: 67%; z-index: 5;
@@ -755,21 +755,36 @@ const noelInput = (() => {
     uniform float memoryYaw;
     vec3 handScatter(vec3 p, float seed, float t) {
       if (handSpread <= 0.0) return p;
-      // A five-rayed star-bloom centred behind the tree instead of the original
-      // flat galaxy cloud. The rays point up toward the topper; the outer tips
-      // just reach the screen edges on a portrait phone.
-      float a = fract(seed * 31.719) * 6.28318530718 + 0.16 * sin(seed * 37.0 + t * 0.45);
-      float petal = abs(cos(a * 2.5 - 0.78539816339));
-      petal = pow(petal, 4.6);
-      float reach = mix(0.34, 3.12, petal);
-      float radius = reach * (0.05 + 0.95 * pow(fract(seed * 197.43), 0.61));
-      float depth = (fract(seed * 57.11) - 0.5) * (0.43 + 1.16 * petal);
-      vec3 cloud = vec3(
-        cos(a) * radius,
-        3.12 + sin(a) * radius * 0.80 + 0.10 * sin(seed * 19.0 + t * 0.31),
-        depth + 0.13 * sin(a * 3.0 + t * 0.41)
-      );
-      cloud += vec3(sin(t * .21 + seed * 90.0), cos(t * .18 + seed * 55.0), 0.0) * 0.045;
+      // A full-facing spiral galaxy: a dense white-hot bulge, four broad arms
+      // and a soft outer halo. It spins gently on its own, and dragging while
+      // browsing feeds memoryYaw into the same angle so it turns by hand.
+      float u = fract(seed * 43.23 + 0.17);
+      float rr = fract(seed * 197.43);
+      float kind = fract(seed * 53.17);
+      float a, radius;
+      vec3 cloud;
+      if (kind < 0.25) {
+        // Bright central bulge.
+        a = u * 6.28318530718 + memoryYaw;
+        radius = 0.10 + 1.25 * pow(rr, 0.82);
+        float yy = (fract(seed * 87.2) - 0.5) * 1.55 * (1.0 - radius / 2.5);
+        cloud = vec3(cos(a) * radius, 3.22 + yy, sin(a) * radius * 0.70);
+      } else if (kind < 0.82) {
+        // Four spiral arms sweeping across the full screen.
+        float arm = floor(fract(seed * 81.07) * 4.0);
+        radius = 0.34 + 3.22 * pow(rr, 0.58) + 0.14 * u;
+        a = arm * 1.5707963 + radius * 1.16 + memoryYaw + t * 0.16
+          + (u - 0.5) * mix(0.62, 1.08, smoothstep(0.15, 0.75, radius / 3.5));
+        float yy = sin(a) * radius * 0.73 + (fract(seed * 87.2) - 0.5) * (0.16 + 0.28 * radius);
+        cloud = vec3(cos(a) * radius, 3.22 + yy, sin(a) * radius * 0.64 + (fract(seed * 57.11) - 0.5) * 0.72);
+      } else {
+        // A sparse rounded halo removes any hard edge from the star field.
+        a = fract(seed * 99.31) * 6.28318530718 + memoryYaw * 0.65;
+        radius = 0.9 + 2.85 * sqrt(rr);
+        float yy = sin(a) * radius * 0.66 + (fract(seed * 87.2) - 0.5) * 0.8;
+        cloud = vec3(cos(a) * radius, 3.22 + yy, sin(a) * radius * 0.58 + (fract(seed * 57.11) - 0.5) * 1.1);
+      }
+      cloud += vec3(sin(t * .31 + seed * 79.0), sin(t * .27 + seed * 51.0), cos(t * .23 + seed * 17.0)) * 0.045;
       float amount = smoothstep(0.0, 1.0, handSpread);
       return mix(p, cloud, amount);
     }
@@ -1818,10 +1833,10 @@ const noelPhotoFrames = (() => {
 
       if (layer >= 2.0 && layer <= 4.0) {
         point = handScatter(point, phase, time);
-        // Keep the star-bloom crisp and luminous. Big soft haze grains are
-        // toned down so the five rays read as light, not fog.
-        opacity *= 1.0 - handSpread * (layer == 2.0 ? 0.16 : layer == 3.0 ? 0.30 : 0.18);
-        if (style > 1.5 && style < 2.5) opacity *= mix(1.0, 0.38, handSpread);
+        // The whole tree becomes a bright, full galaxy. Soft haze grains are
+        // toned down so individual stars and the spiral arms stay crisp.
+        opacity *= 1.0 - handSpread * (layer == 2.0 ? 0.12 : layer == 3.0 ? 0.26 : 0.16);
+        if (style > 1.5 && style < 2.5) opacity *= mix(1.0, 0.36, handSpread);
       }
       vec4 view = modelViewMatrix * vec4(point, 1.0);
       if (style > 4.5 && style < 5.5) {
@@ -1859,6 +1874,12 @@ const noelPhotoFrames = (() => {
         }
       } else if (layer != 5.0) {
         particleColor = applyTheme(particleColor);
+      }
+      if (handSpread > 0.0) {
+        vec3 coreOffset = point - vec3(0.0, 3.22, 0.0);
+        float core = exp(-dot(coreOffset, coreOffset) * 0.30);
+        particleColor = mix(particleColor, vec3(1.95, 1.60, 1.86), handSpread * (0.20 + 0.58 * core));
+        opacity *= 1.0 + handSpread * (0.12 + core * 0.50);
       }
       gl_PointSize = screenDiameter;
     }
@@ -2927,7 +2948,7 @@ const noelPhotoFrames = (() => {
     floor.visible = elapsed >= STORM_START;
     ribbon.visible = elapsed >= COLORS_END;
     heart.visible = elapsed >= RIBBON_END;
-    tipLight.visible = heart.visible;
+    tipLight.visible = heart.visible && !noelInput.browsing;
     cometCore.visible = meteor.visible;
     renderLights();
   }
@@ -3395,73 +3416,86 @@ const noelPhotoFrames = (() => {
 })();
 
 
-/* Web Audio — a warm, fully synthesized Silent Night arrangement + burst audio. */
+/* Web Audio — a fully synthesized Last Christmas instrumental + burst audio. */
 (function () {
   'use strict';
   var state = { started: false, soundOn: false };
 
-  /* Silent Night (Franz Xaver Gruber, 1818; public domain) — a quiet felt-piano
-     and music-box arrangement with warm pads, soft plucks, hall reverb and a
-     pulse delay. Everything below is synthesized at runtime with Web Audio. */
-  var BPM = 70;
+  /* Last Christmas — a warm, fully synthesized 1980s-pop instrumental built
+     around the song's C-major chorus melody and the recognizable synth hook.
+     Composition by George Michael. Only instrumental notes are used here; the
+     recording is not embedded. Backing, drums and FM synth are synthesized at
+     runtime with Web Audio. */
+  var BPM = 108;
   var BEAT = 60 / BPM;
-  var LOOP_BEATS = 72;
-  var LEAD_NOTES = [
-    [67, 1.5], [69, .5], [67, 1], [64, 3],
-    [67, 1.5], [69, .5], [67, 1], [64, 3],
-    [62, 2], [62, 1], [59, 3],
-    [60, 2], [60, 1], [55, 3],
-    [57, 2], [57, 1], [60, 1.5], [59, .5], [57, 1],
-    [55, 1.5], [57, .5], [55, 1], [52, 3],
-    [57, 2], [57, 1], [60, 1.5], [59, .5], [57, 1],
-    [55, 1.5], [57, .5], [55, 1], [52, 3],
-    [62, 2], [62, 1], [65, 1.5], [62, .5], [59, 1],
-    [60, 3], [64, 3],
-    [60, 1.5], [55, .5], [52, 1], [55, 1.5], [53, .5], [50, 1],
-    [48, 3]
-  ];
-  var BAR_CHORDS = [
-    'C', 'C', 'C', 'C', 'G7', 'G7', 'C', 'C',
-    'F', 'F', 'C', 'C', 'F', 'F', 'C', 'C',
-    'G7', 'G7', 'C', 'C', 'C', 'G7', 'C', 'C'
-  ];
-  var CHORDS = {
-    C: { pad: [48, 55, 64], arp: [60, 64, 67, 72] },
-    G7: { pad: [43, 50, 59, 65], arp: [59, 62, 65, 71] },
-    F: { pad: [41, 48, 57, 60], arp: [57, 60, 65, 69] }
-  };
+  var LOOP_BEATS = 64;
   var EVENTS = [];
+
+  function zipNotes(notes, rhythm) {
+    var out = [];
+    for (var i = 0; i < notes.length; i++) out.push([notes[i], rhythm[i]]);
+    return out;
+  }
+  var introRhythm = [.75, .5, .5, .75, .5, .5, .5, .5, .5, .75, .5, 1.75];
+  var introA = zipNotes([76, 76, 76, 74, 74, 74, 76, 76, 76, 74, 76, 78], introRhythm);
+  var introB = zipNotes([81, 81, 81, 79, 79, 79, 81, 81, 81, 79, 81, 81], introRhythm);
+  var introC = zipNotes([78, 78, 78, 76, 76, 76, 78, 78, 78, 76, 78, 76], introRhythm);
+  var chorusA = [[76, 1.5], [76, .5], [74, 1], [69, .5], [76, .5], [76, .5], [78, .5], [74, 3]];
+  var chorusB = [[71, .5], [71, .5], [76, .5], [76, .5], [78, 1], [74, 1], [71, .5], [73, .5], [74, .5], [73, .5], [71, 2]];
+  var chorusC = [[78, 1.5], [76, 1], [71, .5], [78, .5], [79, .5], [78, .5], [76, 3.5]];
+  var chorusD = [[71, .5], [73, .5], [74, .5], [73, .5], [73, .5], [74, .5], [73, .5], [69, 2], [0, 2.5]];
+  var PROGRESSION = ['D', 'D', 'Bm', 'Bm', 'Em', 'Em', 'A', 'A', 'D', 'D', 'Bm', 'Bm', 'Em', 'Em', 'A', 'A'];
+  var CHORDS = {
+    D: { pad: [50, 57, 62, 66], root: 50 },
+    Bm: { pad: [47, 54, 59, 62], root: 47 },
+    Em: { pad: [52, 59, 64, 67], root: 52 },
+    A: { pad: [45, 52, 57, 61], root: 45 }
+  };
+
+  function addPhrase(beat, notes, kind) {
+    for (var i = 0; i < notes.length; i++) {
+      if (notes[i][0]) EVENTS.push({ beat: beat, dur: notes[i][1], midi: notes[i][0], kind: kind });
+      beat += notes[i][1];
+    }
+    return beat;
+  }
 
   (function buildEvents() {
     var beat = 0;
-    for (var i = 0; i < LEAD_NOTES.length; i++) {
-      EVENTS.push({ beat: beat, dur: LEAD_NOTES[i][1], midi: LEAD_NOTES[i][0], kind: 'lead' });
-      beat += LEAD_NOTES[i][1];
-    }
-    // Warm sustained chord pads, one swell per chord change.
-    for (var bar = 0; bar < BAR_CHORDS.length;) {
-      var name = BAR_CHORDS[bar], end = bar + 1;
-      while (end < BAR_CHORDS.length && BAR_CHORDS[end] === name) end++;
+    beat = addPhrase(beat, introA, 'hook');
+    beat = addPhrase(beat, introA, 'hook');
+    beat = addPhrase(beat, introB, 'hook');
+    beat = addPhrase(beat, introC, 'hook');
+    beat = addPhrase(beat, chorusA, 'lead');
+    beat = addPhrase(beat, chorusB, 'lead');
+    beat = addPhrase(beat, chorusC, 'lead');
+    beat = addPhrase(beat, chorusD, 'lead');
+    if (Math.abs(beat - LOOP_BEATS) > .001) console.warn('Last Christmas melody length', beat);
+
+    // Warm, slow-swelling pads, one voicing per chord change.
+    for (var bar = 0; bar < PROGRESSION.length;) {
+      var name = PROGRESSION[bar], end = bar + 1;
+      while (end < PROGRESSION.length && PROGRESSION[end] === name) end++;
       var chord = CHORDS[name];
       for (var j = 0; j < chord.pad.length; j++) {
-        EVENTS.push({ beat: bar * 3, dur: (end - bar) * 3, midi: chord.pad[j], kind: 'pad' });
+        EVENTS.push({ beat: bar * 4, dur: (end - bar) * 4, midi: chord.pad[j], kind: 'pad' });
       }
       bar = end;
     }
-    // Soft harp-like plucks outline the harmony, one per beat of each bar.
-    for (bar = 0; bar < BAR_CHORDS.length; bar++) {
-      var arp = CHORDS[BAR_CHORDS[bar]].arp;
-      for (var step = 0; step < 3; step++) {
-        EVENTS.push({
-          beat: bar * 3 + step, dur: 1,
-          midi: arp[(step + (bar % 2)) % arp.length], kind: 'pluck'
-        });
+    // A light pulse bass and a gentle pop heartbeat: kick 1/3, snare 2/4, eighth hats.
+    for (bar = 0; bar < PROGRESSION.length; bar++) {
+      var base = bar * 4, root = CHORDS[PROGRESSION[bar]].root;
+      EVENTS.push({ beat: base, dur: 1.5, midi: root, kind: 'bass' });
+      EVENTS.push({ beat: base + 2, dur: 1.4, midi: root, kind: 'bass' });
+      EVENTS.push({ beat: base + 3.5, dur: .4, midi: root + 12, kind: 'bass' });
+      EVENTS.push({ beat: base, dur: 0, midi: 0, kind: 'kick', level: 1 });
+      EVENTS.push({ beat: base + 2, dur: 0, midi: 0, kind: 'kick', level: .86 });
+      EVENTS.push({ beat: base + 1, dur: 0, midi: 0, kind: 'snare', level: .9 });
+      EVENTS.push({ beat: base + 3, dur: 0, midi: 0, kind: 'snare', level: .92 });
+      for (var h = 0; h < 8; h++) {
+        EVENTS.push({ beat: base + h * .5, dur: 0, midi: 0, kind: 'hat', level: h % 2 ? .55 : .82 });
       }
     }
-    // A distant bell marks each new phrase.
-    var bells = [84, 86, 83, 84, 84];
-    var starts = [0, 24, 36, 48, 60];
-    for (i = 0; i < starts.length; i++) EVENTS.push({ beat: starts[i], dur: 3, midi: bells[i], kind: 'bell' });
     EVENTS.sort(function (a, b) { return a.beat - b.beat; });
   })();
 
@@ -3512,7 +3546,7 @@ const noelPhotoFrames = (() => {
       comp.connect(c.destination);
       audio.compressor = comp;
       audio.noise = makeNoiseBuffer(c, 1.8);
-      audio.reverb = makeHallImpulse(c, 2.7, 2.7);
+      audio.reverb = makeHallImpulse(c, 2.3, 2.9);
       audio.created = true;
       return true;
     } catch (err) {
@@ -3544,14 +3578,14 @@ const noelPhotoFrames = (() => {
     fx.connect(master);
 
     var musicBus = c.createGain();
-    musicBus.gain.value = .86;
+    musicBus.gain.value = .82;
     musicBus.connect(master);
 
     var input = c.createGain();
-    input.gain.value = .74;
+    input.gain.value = .70;
 
     var dry = c.createGain();
-    dry.gain.value = .90;
+    dry.gain.value = .93;
     input.connect(dry);
     dry.connect(musicBus);
 
@@ -3559,25 +3593,25 @@ const noelPhotoFrames = (() => {
       var hall = c.createConvolver();
       hall.buffer = audio.reverb;
       var hallSend = c.createGain();
-      hallSend.gain.value = .29;
+      hallSend.gain.value = .20;
       input.connect(hallSend);
       hallSend.connect(hall);
       hall.connect(musicBus);
     }
 
     var delay = c.createDelay(1.0);
-    delay.delayTime.value = .42;
+    delay.delayTime.value = .39;
     var wet = c.createGain();
-    wet.gain.value = .16;
+    wet.gain.value = .11;
     input.connect(delay);
     delay.connect(wet);
     wet.connect(musicBus);
 
     var feedback = c.createGain();
-    feedback.gain.value = .23;
+    feedback.gain.value = .17;
     var damp = c.createBiquadFilter();
     damp.type = 'lowpass';
-    damp.frequency.value = 1900;
+    damp.frequency.value = 2000;
     delay.connect(damp);
     damp.connect(feedback);
     feedback.connect(delay);
@@ -3619,8 +3653,8 @@ const noelPhotoFrames = (() => {
   function scheduleLead(when, midi, durBeats, level) {
     var c = audio.ctx;
     var f = midiToHz(midi);
-    var tail = Math.max(1.75, Math.min(3.45, durBeats * BEAT + 1.55));
-    var parts = [[1, 1, 1], [1.0019, .30, .92], [2.003, .095, .55], [3.006, .034, .36], [4.012, .014, .24]];
+    var tail = Math.max(1.15, Math.min(2.8, durBeats * BEAT + 1.15));
+    var parts = [[1, 1, 1], [1.0019, .28, .9], [2.003, .10, .50], [3.006, .035, .33]];
     for (var i = 0; i < parts.length; i++) {
       var osc = c.createOscillator();
       var g = c.createGain();
@@ -3628,13 +3662,53 @@ const noelPhotoFrames = (() => {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(f * parts[i][0], when);
       g.gain.setValueAtTime(.0001, when);
-      g.gain.linearRampToValueAtTime(level * parts[i][1], when + .01);
+      g.gain.linearRampToValueAtTime(level * parts[i][1], when + .009);
       g.gain.exponentialRampToValueAtTime(.0001, when + decay);
       osc.connect(g);
       g.connect(audio.musicIn);
       osc.start(when);
-      osc.stop(when + decay + .05);
+      osc.stop(when + decay + .04);
     }
+  }
+
+  /* FM bell-synth for the recognizable Last Christmas riff. */
+  function scheduleHook(when, midi, durBeats, level) {
+    var c = audio.ctx;
+    var f = midiToHz(midi);
+    var tail = Math.max(.42, Math.min(1.45, durBeats * BEAT + .38));
+    var carrier = c.createOscillator();
+    var modulator = c.createOscillator();
+    var modGain = c.createGain();
+    var g = c.createGain();
+    carrier.type = 'sine';
+    modulator.type = 'sine';
+    carrier.frequency.setValueAtTime(f, when);
+    modulator.frequency.setValueAtTime(f * 2.01, when);
+    modGain.gain.setValueAtTime(f * 1.7, when);
+    modGain.gain.exponentialRampToValueAtTime(f * .16, when + tail * .8);
+    g.gain.setValueAtTime(.0001, when);
+    g.gain.linearRampToValueAtTime(level, when + .008);
+    g.gain.exponentialRampToValueAtTime(.0001, when + tail);
+    modulator.connect(modGain);
+    modGain.connect(carrier.frequency);
+    carrier.connect(g);
+    g.connect(audio.musicIn);
+    carrier.start(when);
+    modulator.start(when);
+    carrier.stop(when + tail + .05);
+    modulator.stop(when + tail + .05);
+    // A quiet octave sine gives the riff the sparkle of the original synth.
+    var oct = c.createOscillator();
+    var og = c.createGain();
+    oct.type = 'sine';
+    oct.frequency.setValueAtTime(f * 2, when);
+    og.gain.setValueAtTime(.0001, when);
+    og.gain.linearRampToValueAtTime(level * .20, when + .008);
+    og.gain.exponentialRampToValueAtTime(.0001, when + tail * .62);
+    oct.connect(og);
+    og.connect(audio.musicIn);
+    oct.start(when);
+    oct.stop(when + tail + .05);
   }
 
   function schedulePad(when, midi, durBeats, level) {
@@ -3643,7 +3717,7 @@ const noelPhotoFrames = (() => {
     var hold = durBeats * BEAT;
     var lp = c.createBiquadFilter();
     lp.type = 'lowpass';
-    lp.frequency.value = 860;
+    lp.frequency.value = 920;
     lp.Q.value = .3;
     for (var i = 0; i < 2; i++) {
       var osc = c.createOscillator();
@@ -3652,41 +3726,89 @@ const noelPhotoFrames = (() => {
       osc.frequency.setValueAtTime(f, when);
       try { osc.detune.value = i ? 3 : -3; } catch (err) {}
       g.gain.setValueAtTime(.0001, when);
-      g.gain.linearRampToValueAtTime(level * (i ? .24 : 1), when + Math.min(1.1, hold * .35));
-      g.gain.setValueAtTime(level * (i ? .24 : 1), when + Math.max(.5, hold - .25));
-      g.gain.exponentialRampToValueAtTime(.0001, when + hold + 1.15);
+      g.gain.linearRampToValueAtTime(level * (i ? .22 : 1), when + Math.min(.6, hold * .32));
+      g.gain.setValueAtTime(level * (i ? .22 : 1), when + Math.max(.4, hold - .2));
+      g.gain.exponentialRampToValueAtTime(.0001, when + hold + .72);
       osc.connect(g);
       g.connect(lp);
       osc.start(when);
-      osc.stop(when + hold + 1.2);
+      osc.stop(when + hold + .8);
     }
     lp.connect(audio.musicIn);
   }
 
-  function schedulePluck(when, midi, level) {
+  function scheduleBass(when, midi, durBeats, level) {
     var c = audio.ctx;
     var f = midiToHz(midi);
-    var parts = [[1, 1, 1], [2.003, .11, .52]];
-    var tail = 1.45;
-    for (var i = 0; i < parts.length; i++) {
+    var osc = c.createOscillator();
+    var sub = c.createOscillator();
+    var lp = c.createBiquadFilter();
+    var g = c.createGain();
+    var sg = c.createGain();
+    osc.type = 'triangle';
+    sub.type = 'sine';
+    osc.frequency.setValueAtTime(f, when);
+    sub.frequency.setValueAtTime(f * .5, when);
+    var hold = durBeats * BEAT + .16;
+    g.gain.setValueAtTime(.0001, when);
+    g.gain.linearRampToValueAtTime(level, when + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, when + hold);
+    sg.gain.setValueAtTime(.0001, when);
+    sg.gain.linearRampToValueAtTime(level * .30, when + .025);
+    sg.gain.exponentialRampToValueAtTime(.0001, when + hold * .9);
+    lp.type = 'lowpass';
+    lp.frequency.value = 360;
+    osc.connect(lp);
+    sub.connect(sg);
+    sg.connect(lp);
+    lp.connect(g);
+    g.connect(audio.musicBus);
+    osc.start(when);
+    sub.start(when);
+    osc.stop(when + hold + .04);
+    sub.stop(when + hold + .04);
+  }
+
+  function scheduleDrum(kind, when, level) {
+    var c = audio.ctx;
+    var g = c.createGain();
+    g.connect(audio.musicBus);
+    if (kind === 'kick') {
       var osc = c.createOscillator();
-      var g = c.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(f * parts[i][0], when);
+      osc.frequency.setValueAtTime(142, when);
+      osc.frequency.exponentialRampToValueAtTime(48, when + .13);
       g.gain.setValueAtTime(.0001, when);
-      g.gain.linearRampToValueAtTime(level * parts[i][1], when + .012);
-      g.gain.exponentialRampToValueAtTime(.0001, when + tail * parts[i][2]);
+      g.gain.linearRampToValueAtTime(.64 * level, when + .006);
+      g.gain.exponentialRampToValueAtTime(.0001, when + .27);
       osc.connect(g);
-      g.connect(audio.musicIn);
       osc.start(when);
-      osc.stop(when + tail + .05);
+      osc.stop(when + .30);
+    } else {
+      var src = c.createBufferSource();
+      src.buffer = audio.noise;
+      var filter = c.createBiquadFilter();
+      var dur = kind === 'snare' ? .21 : .07;
+      filter.type = kind === 'snare' ? 'bandpass' : 'highpass';
+      filter.frequency.value = kind === 'snare' ? 1780 : 6800;
+      filter.Q.value = kind === 'snare' ? .8 : .4;
+      g.gain.setValueAtTime(.0001, when);
+      g.gain.linearRampToValueAtTime((kind === 'snare' ? .17 : .034) * level, when + .004);
+      g.gain.exponentialRampToValueAtTime(.0001, when + dur);
+      src.connect(filter);
+      filter.connect(g);
+      src.start(when, Math.random() * 1.1, dur + .025);
+      src.stop(when + dur + .04);
     }
+    window.setTimeout(function () {
+      try { g.disconnect(); } catch (err) {}
+    }, 650);
   }
 
   function scheduleMusicTick(gen) {
     if (gen !== audio.scheduleVersion || !audio.musicIn || !state.soundOn || !audio.ctx) return;
     var c = audio.ctx;
-    var horizon = c.currentTime + .7;
+    var horizon = c.currentTime + .75;
     var guard = 0;
     if (audio.loopStart < c.currentTime - 1) {
       audio.loopStart = c.currentTime + .1;
@@ -3702,10 +3824,11 @@ const noelPhotoFrames = (() => {
       if (when > horizon) break;
       audio.eventIndex++;
       if (when < c.currentTime - .06) continue;
-      if (ev.kind === 'lead') scheduleLead(when, ev.midi, ev.dur, .195);
-      else if (ev.kind === 'pad') schedulePad(when, ev.midi, ev.dur, .032);
-      else if (ev.kind === 'pluck') schedulePluck(when, ev.midi, .038);
-      else if (ev.kind === 'bell') scheduleLead(when, ev.midi, ev.dur, .032);
+      if (ev.kind === 'hook') scheduleHook(when, ev.midi, ev.dur, .145);
+      else if (ev.kind === 'lead') scheduleLead(when, ev.midi, ev.dur, .160);
+      else if (ev.kind === 'pad') schedulePad(when, ev.midi, ev.dur, .026);
+      else if (ev.kind === 'bass') scheduleBass(when, ev.midi, ev.dur, .13);
+      else if (ev.kind === 'kick' || ev.kind === 'snare' || ev.kind === 'hat') scheduleDrum(ev.kind, when, ev.level || 1);
     }
   }
 
@@ -3714,7 +3837,7 @@ const noelPhotoFrames = (() => {
     if (audio.timer) clearInterval(audio.timer);
     var gen = ++audio.scheduleVersion;
     audio.eventIndex = 0;
-    audio.loopStart = audio.ctx.currentTime + .12;
+    audio.loopStart = audio.ctx.currentTime + .10;
     var tick = function () { scheduleMusicTick(gen); };
     audio.timer = window.setInterval(tick, 80);
     tick();
@@ -3865,7 +3988,7 @@ const noelPhotoFrames = (() => {
 })();
 
 
-/* Christmas Starlight gift — letter → pink gift → star-dust tree → star bloom.
+/* Christmas Starlight gift — letter → pink gift → star-dust tree → rotating galaxy.
    Built on Kevin's open-source scene. This glue handles the stages and audio handoff. */
 (function () {
   'use strict';
@@ -3876,12 +3999,10 @@ const noelPhotoFrames = (() => {
   let stage = 'letter';
   let giftOpened = false;
   let audioUnlocked = false;
-  let blooming = false;
-  let bloomTimer = 0;
 
-  const TREE_HINT = '轻轻碰一下树，星光会为你绽开';
-  const BLOOM_HINT = '星光正为你绽开';
-  const TREE_LABEL = '圣诞星愿树已点亮。轻轻碰一下树身，看一场星光绽开。';
+  const TREE_HINT = '轻轻碰一下树，让星光散成星河';
+  const GALAXY_HINT = '拖动星河转一转 · 轻触回到树上';
+  const TREE_LABEL = '圣诞星愿树已点亮。轻轻碰一下树身，让星光散成可以转动的星河。';
 
   function setStage(next) {
     stage = next;
@@ -3905,10 +4026,7 @@ const noelPhotoFrames = (() => {
   }
 
   function revealTree() {
-    if (stage !== 'forming' && stage !== 'tree' && stage !== 'bloom') return;
-    blooming = false;
-    clearTimeout(bloomTimer);
-    bloomTimer = 0;
+    if (stage !== 'forming' && stage !== 'tree' && stage !== 'galaxy') return;
     setStage('tree');
     treeHint.textContent = TREE_HINT;
     scene.setAttribute('aria-label', TREE_LABEL);
@@ -3921,25 +4039,22 @@ const noelPhotoFrames = (() => {
     document.dispatchEvent(new Event('noel:gift-open'));
   }
 
-  function startStarBloom() {
-    if (blooming || stage !== 'tree') return;
-    blooming = true;
-    setStage('bloom');
-    treeHint.textContent = BLOOM_HINT;
-    scene.setAttribute('aria-label', '星尘正从树上轻轻绽开。');
+  function enterGalaxy() {
+    if (stage !== 'tree') return;
+    setStage('galaxy');
+    treeHint.textContent = GALAXY_HINT;
+    scene.setAttribute('aria-label', '圣诞树已散成星河。按住拖动可以转动星河，轻触夜空会让星光回到树上。');
     try { if (typeof noelInput !== 'undefined' && !noelInput.browsing) noelInput.browse(true); } catch (err) {}
     try { window.noelAudio.burst(0); } catch (err) {}
-    clearTimeout(bloomTimer);
-    bloomTimer = window.setTimeout(function () {
-      try { if (typeof noelInput !== 'undefined' && noelInput.browsing) noelInput.browse(false); } catch (err) {}
-      blooming = false;
-      bloomTimer = 0;
-      if (stage === 'bloom') {
-        setStage('tree');
-        treeHint.textContent = TREE_HINT;
-        scene.setAttribute('aria-label', TREE_LABEL);
-      }
-    }, 2350);
+  }
+
+  function leaveGalaxy() {
+    if (stage !== 'galaxy') return;
+    setStage('tree');
+    treeHint.textContent = TREE_HINT;
+    scene.setAttribute('aria-label', TREE_LABEL);
+    try { if (typeof noelInput !== 'undefined' && noelInput.browsing) noelInput.browse(false); } catch (err) {}
+    try { window.noelAudio.burst(0); } catch (err) {}
   }
 
   function handleSceneTap(x, y) {
@@ -3952,11 +4067,12 @@ const noelPhotoFrames = (() => {
       openGift();
       return;
     }
-    if (stage === 'tree') startStarBloom();
+    if (stage === 'tree') { enterGalaxy(); return; }
+    if (stage === 'galaxy') leaveGalaxy();
   }
 
-  /* Only a short, single-finger press counts as a tap. Dragging still turns the tree
-     through the upstream interaction layer and must never trigger the bloom. */
+  /* Only a short, single-finger press counts as a tap. Dragging is reserved for
+     turning the tree or the galaxy through the upstream interaction layer. */
   let tap = null;
   scene.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -3996,7 +4112,7 @@ const noelPhotoFrames = (() => {
     if (document.querySelector('dialog[open]')) return;
     if (e.repeat) return;
     if (stage === 'gift') { e.preventDefault(); openGift(); }
-    else if (stage === 'tree') { e.preventDefault(); startStarBloom(); }
+    else if (stage === 'tree' || stage === 'galaxy') { e.preventDefault(); handleSceneTap(innerWidth / 2, innerHeight / 2); }
   });
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && audioUnlocked) { try { window.noelAudio.wake(); } catch (err) {} }
@@ -4028,7 +4144,7 @@ const noelPhotoFrames = (() => {
   });
 
   // Read-only state for local verification; no controls are added to the page.
-  window.__noelStage = function () { return { stage: stage, blooming: blooming, audioUnlocked: audioUnlocked }; };
+  window.__noelStage = function () { return { stage: stage, galaxy: stage === 'galaxy', audioUnlocked: audioUnlocked }; };
 })();
 
 /*
@@ -4108,7 +4224,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-Changes for this gift: letter copy and envelope, pink closed-gift pause/click stage, five-point particle star topper, five-ray starburst bloom, typed editorial blessing and handwritten greeting, synthesized Silent Night arrangement (Franz Xaver Gruber, 1818, public domain; C-major melody and rhythm checked against https://www.skoove.com/blog/silent-night-piano-tutorial/ and the ABC transcription at trillian.mit.edu/~jc/music/abc/xmas/Glade_Jul_D/0000), synthesized burst sounds, and single-file offline packaging. MediaPipe gesture model, camera control, photo gallery, uploaded music and workbench from upstream are not included.
+Changes for this gift: letter copy and envelope, pink closed-gift pause/click stage, five-point particle star topper, rotatable spiral galaxy scatter, typed editorial blessing and handwritten greeting, synthesized Last Christmas instrumental (words and music by George Michael; the public recording is not embedded; melody notes checked against https://www.pianokeyboardnotes.com/last-christmas-wham-piano.html and https://www.notationiq.com/last-christmas-wham-piano-notes/), synthesized burst sounds, and single-file offline packaging. MediaPipe gesture model, camera control, photo gallery, uploaded music and workbench from upstream are not included.
 */
 </script>
 </body>
